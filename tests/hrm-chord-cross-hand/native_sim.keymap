@@ -1,0 +1,10 @@
+/* Deliberate chord: hold F, tap U (other hand), release F -> Ctrl+U,
+ * well before the tapping term expires. This is how shortcuts are typed. */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_F, 50)
+    TAP(POS_U, 50)
+    RELEASE(POS_F, 400)
+)

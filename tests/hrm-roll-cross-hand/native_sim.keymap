@@ -1,0 +1,12 @@
+/* Cross-hand roll: F down, U down, F up, U up quickly -> "fu".
+ * F is released before U, so the balanced flavor decides tap even though U
+ * is on the other hand. Guards against misfires in normal alternating typing. */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_F, 30)
+    PRESS(POS_U, 30)
+    RELEASE(POS_F, 30)
+    RELEASE(POS_U, 400)
+)

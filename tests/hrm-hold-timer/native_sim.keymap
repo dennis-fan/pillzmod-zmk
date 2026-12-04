@@ -1,0 +1,10 @@
+/* Holding a home-row key past the tapping term makes it a modifier.
+ * F held 400 ms (> 280 ms term) then U tapped -> Ctrl+U. */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_F, 400)
+    TAP(POS_U, 50)
+    RELEASE(POS_F, 400)
+)

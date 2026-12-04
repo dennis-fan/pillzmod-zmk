@@ -1,0 +1,9 @@
+/* Quick tap of a home-row key types the letter, no modifier.
+ * F down, F up after 50 ms (well under the 280 ms tapping term) -> "f". */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_F, 50)
+    RELEASE(POS_F, 400)
+)

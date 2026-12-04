@@ -1,0 +1,12 @@
+/* Fast typing: a home-row key pressed < 150 ms after another key is
+ * always a tap (require-prior-idle-ms), even if it would otherwise chord.
+ * "e" then F+U chord within 20 ms -> "efu", no Ctrl. */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    TAP(POS_E, 20)
+    PRESS(POS_F, 50)
+    TAP(POS_U, 50)
+    RELEASE(POS_F, 400)
+)

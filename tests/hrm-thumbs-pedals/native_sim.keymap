@@ -1,0 +1,14 @@
+/* Thumb keys and pedals count as the other hand for both sides:
+ * hold F + tap Backspace (left thumb)  -> Ctrl+Backspace
+ * hold J + tap pedal 1 (sends A)       -> Ctrl+A */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_F, 50)
+    TAP(POS_BSPC, 50)
+    RELEASE(POS_F, 400)
+    PRESS(POS_J, 50)
+    TAP(POS_PED1, 50)
+    RELEASE(POS_J, 400)
+)

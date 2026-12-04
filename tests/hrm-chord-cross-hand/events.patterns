@@ -1,0 +1,2 @@
+s/.*hid_listener_keycode_\(pressed\|released\)/kp_\1/p
+s/.*decide_hold_tap: \([0-9]* decided .*\)/ht: \1/p

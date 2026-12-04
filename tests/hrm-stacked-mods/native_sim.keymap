@@ -1,0 +1,13 @@
+/* Two mods from the same hand (hold-trigger-on-release): hold F and D,
+ * tap U -> Ctrl+Shift+U. Without hold-trigger-on-release the same-hand D
+ * would force F to tap. */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_F, 50)
+    PRESS(POS_D, 50)
+    TAP(POS_U, 50)
+    RELEASE(POS_D, 50)
+    RELEASE(POS_F, 400)
+)
