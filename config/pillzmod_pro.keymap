@@ -3,6 +3,7 @@
  *
  * Stock Kinesis layout from dcpedit/pillzmod, plus:
  *   - urob's "timeless" home-row mods on A S D F / J K L ;
+ *   - soft-off on Program + F12 (hold 1 s); wake with the reset button
  *
  * Every change from the original keymap is listed in scripts/check_keymap.py
  * (INTENTIONAL), and the behaviour is pinned by the tests in tests/.
@@ -54,6 +55,19 @@
 MAKE_HRM(hml, "HRM left", KEYS_R THUMBS)  // left-hand keys, triggered by right hand
 MAKE_HRM(hmr, "HRM right", KEYS_L THUMBS) // right-hand keys, triggered by left hand
 
+/*
+ * Soft-off (Program + F12). Must be held for 1 s so a stray press can't turn
+ * the keyboard off. Needs CONFIG_ZMK_PM_SOFT_OFF=y (pillzmod_pro.conf).
+ *
+ * Waking: press the reset button. Waking from a key press is not configured:
+ * the matrix columns are driven through the 74HC595, which can't be put in
+ * the "all columns active" state ZMK's wakeup trigger needs, so key wake
+ * would need hardware testing first. See README.
+ */
+&soft_off {
+    hold-time-ms = <1000>;
+};
+
 / {
     keymap {
         compatible = "zmk,keymap";
@@ -94,7 +108,7 @@ MAKE_HRM(hmr, "HRM right", KEYS_L THUMBS) // right-hand keys, triggered by left 
         system_layer {
             display-name = "System";
             bindings = <
-    &studio_unlock  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &trans  &trans  &trans  &trans       &bt BT_CLR  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+    &studio_unlock  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &trans  &trans  &trans  &trans       &bt BT_CLR  &trans  &trans  &soft_off  &trans  &trans  &trans  &trans  &trans
     &trans  &trans  &trans  &trans  &trans  &trans                                                                   &trans  &trans  &trans  &trans  &trans  &bootloader
     &trans  &trans  &trans  &trans  &trans  &trans                                                                   &trans  &trans  &trans  &trans  &trans  &trans
     &trans  &trans  &trans  &trans  &trans  &trans                                                                   &trans  &trans  &trans  &trans  &trans  &trans

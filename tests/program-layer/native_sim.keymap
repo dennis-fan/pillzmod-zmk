@@ -1,0 +1,11 @@
+/* Program key (top right) is momentary: the System layer is on only while it
+ * is held, and unbound System keys fall through to the base layer (G -> "g"). */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_PROG, 50)
+    TAP(POS_G, 50)
+    RELEASE(POS_PROG, 50)
+    TAP(POS_G, 50)
+)

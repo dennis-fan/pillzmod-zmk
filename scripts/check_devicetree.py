@@ -52,6 +52,8 @@ for dts_path in builds:
         ("CONFIG_GPIO_595=y", "\nCONFIG_GPIO_595=y" in cfg),
         ('keyboard name "Pillz Mod Pro"', '\nCONFIG_ZMK_KEYBOARD_NAME="Pillz Mod Pro"' in cfg),
     ]
+    checks.append(("CONFIG_ZMK_PM_SOFT_OFF=y", "\nCONFIG_ZMK_PM_SOFT_OFF=y" in cfg))
+    checks.append(("soft_off hold-time-ms = 1000", re.search(r"z_so_off \{[^}]*hold-time-ms = < 0x3e8 >", dts) is not None))
     if "studio" in dts_path.parts[-3]:
         checks.append(("CONFIG_ZMK_STUDIO=y", "\nCONFIG_ZMK_STUDIO=y" in cfg))
 

@@ -23,6 +23,8 @@ INTENTIONAL: dict[tuple[str, int], str] = {
     ("default_layer", P["POS_K"]): "&hmr RSHFT K",
     ("default_layer", P["POS_L"]): "&hmr LALT L",
     ("default_layer", P["POS_SCLN"]): "&hmr RGUI SEMI",
+    # Step 4: soft-off on Program + F12 (hold 1 s, wake with reset button)
+    ("system_layer", P["POS_F12"]): "&soft_off",
 }
 
 orig = keymap_layers(ROOT / "reference/dcpedit/pillzmod_pro.keymap")
