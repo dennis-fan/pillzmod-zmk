@@ -1,0 +1,54 @@
+# pillzmod-zmk task runner. Every recipe runs inside the official ZMK build
+# container (zmkfirmware/zmk-build-arm), so local results match CI. In CI we
+# are already inside that container, so commands run directly.
+
+image := "zmkfirmware/zmk-build-arm:4.1"
+in_ci := env("CI", "")
+prep := "git config --global --add safe.directory '*' && west zephyr-export >/dev/null"
+run := if in_ci != "" { "sh -c" } else { "docker run --rm -v " + justfile_directory() + ":/workspace -w /workspace " + image + " sh -c" }
+
+[private]
+default:
+    @just --list --unsorted
+
+# Fetch ZMK, Zephyr and modules into this directory (first run: a few minutes)
+init:
+    {{ run }} "{{ prep }}; west init -l config 2>/dev/null || true; west update --fetch-opt=--filter=tree:0 && west zephyr-export"
+
+# Re-sync after editing config/west.yml
+update:
+    {{ run }} "{{ prep }}; west update --fetch-opt=--filter=tree:0"
+
+# Build firmware/*.uf2 for build.yaml targets (optionally filtered by artifact name)
+build filter="":
+    {{ run }} "{{ prep }} && python3 scripts/build.py {{ filter }}"
+
+# Run the ZMK behaviour tests in tests/ (simulated keyboard, no hardware)
+test filter="":
+    {{ run }} "{{ prep }} && python3 scripts/run_tests.py {{ filter }}"
+
+# Re-record test snapshots after an intentional behaviour change (review the diff!)
+test-accept filter="":
+    {{ run }} "{{ prep }} && python3 scripts/run_tests.py --accept {{ filter }}"
+
+# Static checks: key positions, matrix vs original, keymap vs original, devicetree of last build
+check:
+    python3 scripts/check_positions.py
+    python3 scripts/check_shield.py
+    python3 scripts/check_keymap.py
+    python3 scripts/check_devicetree.py
+
+# Everything CI runs
+all: build test check
+
+# Copy the main firmware to the Nice!Nano (Program + '-' or double-tap reset first)
+flash artifact="pillzmod_pro-nice_nano-studio":
+    scripts/flash.sh firmware/{{ artifact }}.uf2
+
+# Delete build output (keeps the west workspace)
+clean:
+    /bin/rm -rf .build firmware
+
+# Shell inside the build container
+shell:
+    docker run --rm -it -v {{ justfile_directory() }}:/workspace -w /workspace {{ image }} bash

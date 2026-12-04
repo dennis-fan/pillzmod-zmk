@@ -1,0 +1,13 @@
+/* Base layer types normally; the Keypad key toggles the numpad layer
+ * (J -> keypad 4), and toggling again returns to the base layer. */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    TAP(POS_A, 50)
+    TAP(POS_J, 50)
+    TAP(POS_KPAD, 50)  /* &tog 1 -> keypad layer on */
+    TAP(POS_J, 50)     /* keypad 4 */
+    TAP(POS_KPAD, 50)  /* keypad layer off */
+    TAP(POS_J, 50)
+)

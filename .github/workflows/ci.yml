@@ -1,0 +1,68 @@
+name: Build & test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    # Same image the Justfile uses locally, so CI == `just all`.
+    container:
+      image: zmkfirmware/zmk-build-arm:4.1
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install just
+        run: |
+          curl -sSfL https://just.systems/install.sh | bash -s -- --to /usr/local/bin
+
+      - name: Cache west workspace
+        uses: actions/cache@v4
+        with:
+          path: |
+            zmk/
+            zephyr/
+            modules/
+            .west/
+          key: west-${{ hashFiles('config/west.yml') }}
+
+      - name: Fetch ZMK + Zephyr
+        run: just init
+
+      - name: Static checks (positions, shield, keymap)
+        run: |
+          python3 scripts/check_positions.py
+          python3 scripts/check_shield.py
+          python3 scripts/check_keymap.py
+
+      - name: Build firmware
+        run: just build
+
+      - name: Check generated devicetree
+        run: python3 scripts/check_devicetree.py
+
+      - name: Behaviour tests (simulated keyboard)
+        run: just test
+
+      - name: Upload firmware
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: firmware/*.uf2
+          if-no-files-found: ignore
+
+      - name: Upload test logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs
+          path: .build/tests/
+          if-no-files-found: ignore

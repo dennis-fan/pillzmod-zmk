@@ -1,0 +1,22 @@
+# Copyright (c) 2020 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+if SHIELD_PILLZMOD_PRO
+
+config ZMK_KEYBOARD_NAME
+    default "Pillz Mod Pro"
+
+# 74HC595 column shifter lives on the Pro Micro SPI bus.
+config SPI
+    default y
+
+# Caps/Num/Scroll lock LEDs (leds.c) need the host's HID indicator state and
+# the gpio-leds driver. These are hardware requirements, so they default on
+# here instead of in each user's .conf.
+config ZMK_HID_INDICATORS
+    default y
+
+config LED
+    default y
+
+endif

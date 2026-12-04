@@ -1,0 +1,50 @@
+# West manifest for pillzmod-zmk.
+#
+# Workspace layout after `just init` (or `west init -l config && west update`):
+#
+#   pillzmod-zmk/
+#   ├── config/        <- this repo's keymap + manifest
+#   ├── boards/        <- this repo's pillzmod_pro shield (loaded as a module)
+#   ├── zmk/           <- upstream ZMK (pinned below)
+#   ├── zephyr/        <- ZMK's Zephyr fork (v4.1.0+zmk-fixes)
+#   └── modules/       <- HALs + zmk-helpers
+#
+# Pins are exact commits so local builds and CI are reproducible. Bump them
+# together (ZMK main + matching zmk-helpers) and re-run `just test`.
+manifest:
+  defaults:
+    remote: zmkfirmware
+
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+    - name: urob
+      url-base: https://github.com/urob
+
+  projects:
+    - name: zmk
+      revision: 08a86e6690e06399334f8f52eca558ff12a09fbd # main (2026-11-28)
+      import: app/west.yml
+
+    # urob's helper macros (ZMK_HOLD_TAP etc.), pinned to the same revision
+    # urob/zmk-config uses against ZMK main.
+    - name: zmk-helpers
+      remote: urob
+      path: modules/zmk/helpers
+      revision: 7bcba18fc8df27303eb92a435d33ea870cc51f98 # main (2026-10-19)
+
+    # Override ZMK's Zephyr import to skip GBs of unused HALs. The revision
+    # must match the one in zmk/app/west.yml.
+    - name: zephyr
+      revision: v4.1.0+zmk-fixes
+      clone-depth: 1
+      import:
+        name-allowlist:
+          - cmsis
+          - hal_nordic
+          - mbedtls
+          - nanopb  # ZMK Studio RPC
+          - tinycrypt
+
+  self:
+    path: config

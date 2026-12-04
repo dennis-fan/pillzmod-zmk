@@ -1,0 +1,14 @@
+# Build matrix, shared by `just build` and GitHub Actions.
+---
+include:
+  # Main firmware: Nice!Nano v2 on the Pillz Mod Pro, with ZMK Studio.
+  - board: nice_nano//zmk
+    shield: pillzmod_pro
+    snippet: studio-rpc-usb-uart
+    artifact-name: pillzmod_pro-nice_nano-studio
+
+  # Clears stored Bluetooth bonds and Studio keymap edits. Flash, wait a few
+  # seconds, then flash the main firmware again.
+  - board: nice_nano//zmk
+    shield: settings_reset
+    artifact-name: settings_reset-nice_nano

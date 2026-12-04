@@ -1,0 +1,7 @@
+# Makes this repo a Zephyr/ZMK module so the build finds
+# module/boards/shields/pillzmod_pro without forking ZMK. Lives in module/ (not
+# the repo root) because the in-repo west workspace checks Zephyr out to ./zephyr.
+name: pillzmod-zmk
+build:
+  settings:
+    board_root: .
