@@ -1,6 +1,9 @@
 # pillzmod-zmk task runner. Every recipe runs inside the official ZMK build
 # container (zmkfirmware/zmk-build-arm), so local results match CI. In CI we
 # are already inside that container, so commands run directly.
+#
+# Colima only shares $HOME with containers by default: keep the checkout
+# under your home directory.
 
 image := "zmkfirmware/zmk-build-arm:4.1"
 in_ci := env("CI", "")
@@ -13,7 +16,7 @@ default:
 
 # Fetch ZMK, Zephyr and modules into this directory (first run: a few minutes)
 init:
-    {{ run }} "{{ prep }}; west init -l config 2>/dev/null || true; west update --fetch-opt=--filter=tree:0 && west zephyr-export"
+    {{ run }} "git config --global --add safe.directory '*' && test -f config/west.yml && { [ -d .west ] || west init -l config; } && west update --fetch-opt=--filter=tree:0 && west zephyr-export"
 
 # Re-sync after editing config/west.yml
 update:
