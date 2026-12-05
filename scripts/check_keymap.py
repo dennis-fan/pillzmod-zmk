@@ -14,15 +14,21 @@ P = {k: int(v) for k, v in c_defines(ROOT / "config/kinesis_positions.h").items(
 
 # (layer, position) -> binding now expected there. Original binding is implied.
 INTENTIONAL: dict[tuple[str, int], str] = {
-    # Step 3: timeless home-row mods (GACS, pinky -> index)
-    ("default_layer", P["POS_A"]): "&hml LGUI A",
+    # Step 3: timeless home-row mods, CAGS (pinky -> index), per user's layout
+    ("default_layer", P["POS_A"]): "&hml LCTRL A",
     ("default_layer", P["POS_S"]): "&hml LALT S",
-    ("default_layer", P["POS_D"]): "&hml LSHFT D",
-    ("default_layer", P["POS_F"]): "&hml LCTRL F",
-    ("default_layer", P["POS_J"]): "&hmr RCTRL J",
-    ("default_layer", P["POS_K"]): "&hmr RSHFT K",
+    ("default_layer", P["POS_D"]): "&hml LGUI D",
+    ("default_layer", P["POS_F"]): "&hml LSHFT F",
+    ("default_layer", P["POS_J"]): "&hmr RSHFT J",
+    ("default_layer", P["POS_K"]): "&hmr RGUI K",
     ("default_layer", P["POS_L"]): "&hmr LALT L",
-    ("default_layer", P["POS_SCLN"]): "&hmr RGUI SEMI",
+    ("default_layer", P["POS_SCLN"]): "&hmr RCTRL SEMI",
+    # User's thumb layout: Cmd on the left Ctrl key, Space/Backspace on the
+    # left big keys (Delete dropped), Enter on both right big keys.
+    ("default_layer", P["POS_LCTL"]): "&kp LGUI",
+    ("default_layer", P["POS_BSPC"]): "&kp SPACE",
+    ("default_layer", P["POS_DEL"]): "&kp BSPC",
+    ("default_layer", P["POS_SPC"]): "&kp ENTER",
     # Step 4: soft-off on Program + F12 (hold 1 s, wake with reset button)
     ("system_layer", P["POS_F12"]): "&soft_off",
 }

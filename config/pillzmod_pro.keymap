@@ -4,6 +4,7 @@
  * Stock Kinesis layout from dcpedit/pillzmod, plus:
  *   - urob's "timeless" home-row mods on A S D F / J K L ;
  *   - soft-off on Program + F12 (hold 1 s); wake with the reset button
+ *   - thumbs: left Cmd/Alt, Space/Backspace; right Enter/Enter (no Delete)
  *
  * Every change from the original keymap is listed in scripts/check_keymap.py
  * (INTENTIONAL), and the behaviour is pinned by the tests in tests/.
@@ -37,7 +38,7 @@
  * - require-prior-idle-ms: pressed within HRM_PRIOR_IDLE of the previous key
  *   = mid-word typing = always a letter.
  *
- * Mod order is GACS (pinky -> index): Cmd/GUI, Alt, Shift, Ctrl.
+ * Mod order is CAGS (pinky -> index): Ctrl, Alt, Cmd/GUI, Shift.
  */
 #define HRM_TAPPING_TERM 280
 #define HRM_QUICK_TAP 175
@@ -78,12 +79,12 @@ MAKE_HRM(hmr, "HRM right", KEYS_L THUMBS) // right-hand keys, triggered by left 
     &kp ESC   &kp F1    &kp F2    &kp F3    &kp F4    &kp F5    &kp F6    &kp F7    &kp F8         &kp F9    &kp F10   &kp F11   &kp F12   &kp PSCRN  &kp SLCK  &kp PAUSE_BREAK  &tog KEYPAD  &mo SYS
     &kp EQUAL &kp N1    &kp N2    &kp N3    &kp N4    &kp N5                                                                     &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp MINUS
     &kp TAB   &kp Q     &kp W     &kp E     &kp R     &kp T                                                                      &kp Y     &kp U     &kp I     &kp O     &kp P     &kp BSLH
-    &kp CAPS  &hml LGUI A  &hml LALT S  &hml LSHFT D  &hml LCTRL F  &kp G                                          &kp H     &hmr RCTRL J  &hmr RSHFT K  &hmr LALT L  &hmr RGUI SEMI  &kp SQT
+    &kp CAPS  &hml LCTRL A  &hml LALT S  &hml LGUI D  &hml LSHFT F  &kp G                                          &kp H     &hmr RSHFT J  &hmr RGUI K  &hmr LALT L  &hmr RCTRL SEMI  &kp SQT
     &kp LSHFT &kp Z     &kp X     &kp C     &kp V     &kp B                                                                      &kp N     &kp M     &kp COMMA &kp DOT   &kp SLASH &kp RSHFT
               &kp GRAVE   &kp INSERT   &kp LEFT  &kp RIGHT                                                                                       &kp UP    &kp DOWN  &kp LBKT  &kp RBKT
-                                                    &kp LCTRL  &kp LALT                                               &kp RGUI  &kp RCTRL
+                                                    &kp LGUI   &kp LALT                                               &kp RGUI  &kp RCTRL
                                                                &kp HOME                                               &kp PG_UP
-                                        &kp BSPC  &kp DELETE   &kp END                                                &kp PG_DN  &kp ENTER &kp SPACE
+                                        &kp SPACE &kp BSPC     &kp END                                                &kp PG_DN  &kp ENTER &kp ENTER
     &kp A  &kp B  &kp C
             >;
         };

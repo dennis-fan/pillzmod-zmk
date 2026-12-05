@@ -1,4 +1,4 @@
-/* Deliberate chord: hold F, tap U (other hand), release F -> Ctrl+U,
+/* Deliberate chord: hold F, tap U (other hand), release F -> Shift+U,
  * well before the tapping term expires. This is how shortcuts are typed. */
 #include "../../config/pillzmod_pro.keymap"
 #include "../common.h"

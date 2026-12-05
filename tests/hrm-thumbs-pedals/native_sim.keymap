@@ -1,6 +1,7 @@
 /* Thumb keys and pedals count as the other hand for both sides:
- * hold F + tap Backspace (left thumb)  -> Ctrl+Backspace
- * hold J + tap pedal 1 (sends A)       -> Ctrl+A */
+ * hold F + tap left big thumb (Space)  -> Shift+Space
+ * hold J + tap pedal 1 (sends A)       -> Shift+A
+ * (POS_BSPC names the key position by its stock legend; it now sends Space.) */
 #include "../../config/pillzmod_pro.keymap"
 #include "../common.h"
 

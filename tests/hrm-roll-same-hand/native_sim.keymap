@@ -3,7 +3,7 @@
  * 1) F down, D down, F up, D up (overlapping roll)          -> "fd"
  * 2) F down, R down, R up, F up (R fully inside F's press)   -> "fr"
  *
- * (2) is the one a plain balanced hold-tap gets wrong (Ctrl+R): R is pressed
+ * (2) is the one a plain balanced hold-tap gets wrong (Shift+R): R is pressed
  * and released while F is held. It stays "fr" only because R is on the same
  * hand, so it is not in F's hold-trigger-key-positions. */
 #include "../../config/pillzmod_pro.keymap"

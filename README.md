@@ -8,7 +8,9 @@ the stock `pro_zmk_studio.uf2` came from.
 What it adds over the stock firmware:
 
 - **urob's timeless home-row mods** on `A S D F` / `J K L ;`
-  (Cmd · Alt · Shift · Ctrl, pinky → index)
+  (Ctrl · Alt · Cmd · Shift, pinky → index)
+- **Mac-friendly thumbs**: Cmd/Alt on the left, Space + Backspace on the left
+  big keys, Enter on both right big keys
 - **Soft-off** on Program + F12 (hold 1 s); wake with the reset button
 - **ZMK Studio** (live remapping over USB or Bluetooth, incl. the desktop app)
 - A **local Docker build** and **automated tests** (simulated keyboard, no
@@ -35,8 +37,10 @@ re-pair the keyboard on your computer.
 
 | Keys | Action |
 |---|---|
-| Hold `A` `S` `D` `F` | Cmd / Alt / Shift / Ctrl (left) |
-| Hold `J` `K` `L` `;` | Ctrl / Shift / Alt / Cmd (right) |
+| Hold `A` `S` `D` `F` | Ctrl / Alt / Cmd / Shift (left) |
+| Hold `J` `K` `L` `;` | Shift / Cmd / Alt / Ctrl (right) |
+| Left thumbs | Cmd, Alt · Home, End · **Space**, **Backspace** |
+| Right thumbs | Cmd, Ctrl · PgUp, PgDn · **Enter**, **Enter** |
 | Keypad | Toggle numpad layer |
 | Program + Esc | Unlock ZMK Studio |
 | Program + F1–F4 | Bluetooth profile 1–4 |
