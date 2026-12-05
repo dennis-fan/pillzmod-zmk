@@ -54,6 +54,18 @@ hand (or a thumb key / pedal), or when held over 280 ms. Same-hand rolls and
 fast typing always produce letters. Tuning lives at the top of
 `config/pillzmod_pro.keymap`.
 
+### Key positions
+
+![Key positions](docs/positions.png)
+
+Each key has a `POS_*` name in [`config/kinesis_positions.h`](config/kinesis_positions.h),
+taken from its stock legend (`POS_F`, `POS_ESC`, ...). Thumb keys and pedals also have
+names based on their shape, so layers can refer to them without stock legends:
+`POS_LT_BIG_OUT`, `POS_RT_TOP_IN`, `POS_PED_L` and so on. IN means towards the middle
+of the keyboard and OUT means towards the edge. Run `python3 scripts/draw_positions.py`
+to redraw `docs/positions.svg` (`just check` verifies the shape names against the
+physical layout).
+
 ### Remap with a GUI
 
 Install the [ZMK Studio](https://zmk.studio/download) desktop app. It works

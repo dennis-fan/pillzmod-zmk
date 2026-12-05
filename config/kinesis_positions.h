@@ -127,10 +127,42 @@
 #define POS_ENT  84
 #define POS_SPC  85
 
+/* Thumb clusters by shape, for building layers. Mirror-image on each side:
+ *
+ *        left thumb (LT_)                    right thumb (RT_)
+ *          ╭─────────┬────────╮      ╭────────┬─────────╮
+ *          │ TOP_OUT │ TOP_IN │      │ TOP_IN │ TOP_OUT │
+ *  ╭───────┼─────────┼────────┤      ├────────┼─────────┼───────╮
+ *  │       │         │  MID   │      │  MID   │         │       │
+ *  │BIG_OUT│ BIG_IN  ├────────┤      ├────────┤ BIG_IN  │BIG_OUT│
+ *  │       │         │  LOW   │      │  LOW   │         │       │
+ *  ╰───────┴─────────┴────────╯      ╰────────┴─────────┴───────╯
+ *
+ * IN = towards the middle of the keyboard, OUT = towards the edge.
+ */
+#define POS_LT_TOP_OUT POS_LCTL  /* 74 */
+#define POS_LT_TOP_IN  POS_LALT  /* 75 */
+#define POS_LT_MID     POS_HOME  /* 78 */
+#define POS_LT_LOW     POS_END   /* 82 */
+#define POS_LT_BIG_OUT POS_BSPC  /* 80 */
+#define POS_LT_BIG_IN  POS_DEL   /* 81 */
+
+#define POS_RT_TOP_IN  POS_RGUI  /* 76 */
+#define POS_RT_TOP_OUT POS_RCTL  /* 77 */
+#define POS_RT_MID     POS_PGUP  /* 79 */
+#define POS_RT_LOW     POS_PGDN  /* 83 */
+#define POS_RT_BIG_IN  POS_ENT   /* 84 */
+#define POS_RT_BIG_OUT POS_SPC   /* 85 */
+
 /* Foot pedals */
 #define POS_PED1 86
 #define POS_PED2 87
 #define POS_PED3 88
+
+/* Pedals, left to right */
+#define POS_PED_L POS_PED1  /* 86 */
+#define POS_PED_M POS_PED2  /* 87 */
+#define POS_PED_R POS_PED3  /* 88 */
 
 #define KINESIS_KEY_COUNT 89
 

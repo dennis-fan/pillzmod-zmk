@@ -10,7 +10,7 @@ import sys
 
 from dtsparse import ROOT, c_defines, keymap_layers
 
-P = {k: int(v) for k, v in c_defines(ROOT / "config/kinesis_positions.h").items() if k.startswith("POS_")}
+P = {k: int(v) for k, v in c_defines(ROOT / "config/kinesis_positions.h").items() if k.startswith("POS_") and v.isdigit()}
 
 # (layer, position) -> binding now expected there. Original binding is implied.
 INTENTIONAL: dict[tuple[str, int], str] = {
