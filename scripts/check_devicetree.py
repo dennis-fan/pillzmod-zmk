@@ -50,7 +50,8 @@ for dts_path in builds:
         ("CONFIG_ZMK_HID_INDICATORS=y", "\nCONFIG_ZMK_HID_INDICATORS=y" in cfg),
         ("CONFIG_LED=y", "\nCONFIG_LED=y" in cfg),
         ("CONFIG_GPIO_595=y", "\nCONFIG_GPIO_595=y" in cfg),
-        ('keyboard name "Pillz Mod Pro"', '\nCONFIG_ZMK_KEYBOARD_NAME="Pillz Mod Pro"' in cfg),
+        # Name is set per board in build.yaml; BLE device names max out at 16 chars.
+        ("keyboard name set, <= 16 chars", re.search(r'\nCONFIG_ZMK_KEYBOARD_NAME="[^"]{1,16}"\n', cfg) is not None),
     ]
     checks.append(("CONFIG_ZMK_PM_SOFT_OFF=y", "\nCONFIG_ZMK_PM_SOFT_OFF=y" in cfg))
     checks.append(("soft_off hold-time-ms = 1000", re.search(r"z_so_off \{[^}]*hold-time-ms = < 0x3e8 >", dts) is not None))
