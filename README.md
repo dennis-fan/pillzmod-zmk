@@ -27,7 +27,15 @@ fails if anything drifts from it without being listed as intentional.
    [Actions run](../../actions) (or build locally, below).
 2. Put the keyboard in bootloader mode: **Program + `-`**, or double-tap the
    reset button. A `NICENANO` drive appears.
-3. Copy `pillzmod_pro-nice_nano-studio.uf2` onto it. It ejects and reboots.
+3. Copy the `.uf2` for that board onto it. It ejects and reboots:
+
+   | Board | File | Bluetooth name |
+   |---|---|---|
+   | LF | `pillzmod_pro-nice_nano-studio-lf.uf2` | `KA2-ZMK__LF` |
+   | SEA | `pillzmod_pro-nice_nano-studio-sea.uf2` | `KA2-ZMK__SEA` |
+   | REG | `pillzmod_pro-nice_nano-studio-reg.uf2` | `KA2-ZMK__REG` |
+
+   The builds are identical apart from the name, set via `cmake-args` in `build.yaml`.
 
 If Bluetooth or Studio acts up after switching from the stock firmware, flash
 `settings_reset-nice_nano.uf2`, then the main firmware again, then remove and
@@ -86,7 +94,7 @@ just init      # first time: fetch pinned ZMK + Zephyr + modules (~few min)
 just build     # -> firmware/*.uf2
 just test      # behaviour tests on a simulated keyboard
 just check     # static checks + generated-devicetree check
-just flash     # waits for NICENANO and copies the main firmware
+just flash lf  # waits for NICENANO and copies that board's firmware (lf|sea|reg)
 just all       # build + test + check (what CI runs)
 ```
 

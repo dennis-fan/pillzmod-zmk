@@ -44,9 +44,9 @@ check:
 # Everything CI runs
 all: build test check
 
-# Copy the main firmware to the Nice!Nano (Program + '-' or double-tap reset first)
-flash artifact="pillzmod_pro-nice_nano-studio":
-    scripts/flash.sh firmware/{{ artifact }}.uf2
+# Copy a board's firmware to its Nice!Nano: just flash lf|sea|reg (Program + '-' or double-tap reset first)
+flash board:
+    scripts/flash.sh firmware/pillzmod_pro-nice_nano-studio-{{ board }}.uf2
 
 # Delete build output (keeps the west workspace)
 clean:
