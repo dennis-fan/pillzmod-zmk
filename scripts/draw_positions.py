@@ -8,25 +8,35 @@ label and the stock legend underneath. Re-run after changing either file:
     python3 scripts/draw_positions.py
 """
 
-import re
+import math
 from html import escape
 
-from dtsparse import ROOT, c_defines, resolve_int, strip_comments
+from dtsparse import ROOT, c_defines, physical_keys, resolve_int
 
 defs = c_defines(ROOT / "config/kinesis_positions.h")
 primary = {int(v): k[4:] for k, v in defs.items() if k.startswith("POS_") and v.isdigit()}
 alias = {resolve_int(defs, v): k[4:] for k, v in defs.items() if k.startswith("POS_") and not v.isdigit()}
 
-layout = strip_comments((ROOT / "module/boards/shields/pillzmod_pro/pillzmod_pro-layouts.dtsi").read_text())
-keys = [tuple(map(int, m)) for m in re.findall(
-    r"&key_physical_attrs\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)", layout)]
+keys = physical_keys(ROOT / "module/boards/shields/pillzmod_pro/pillzmod_pro-layouts.dtsi")
+
+
+def corners(w, h, x, y, r, rx, ry):
+    """Key corners after rotating r/100 degrees (clockwise) around (rx, ry)."""
+    a = math.radians(r / 100)
+    return [(rx + (px - rx) * math.cos(a) - (py - ry) * math.sin(a),
+             ry + (px - rx) * math.sin(a) + (py - ry) * math.cos(a))
+            for px, py in ((x, y), (x + w, y), (x, y + h), (x + w, y + h))]
+
+
+pts = [c for k in keys for c in corners(*k)]
+X0, Y0 = min(p[0] for p in pts), min(p[1] for p in pts)
 
 S = 0.62          # layout units (1u = 100) -> px
 PAD = 2.5         # gap between keys, px
 MARGIN = 20
 TITLE = 46
-W = max(x + w for w, _, x, _ in keys) * S + 2 * MARGIN
-H = max(y + h for _, h, _, y in keys) * S + 2 * MARGIN + TITLE + 30
+W = (max(p[0] for p in pts) - X0) * S + 2 * MARGIN
+H = (max(p[1] for p in pts) - Y0) * S + 2 * MARGIN + TITLE + 30
 
 COL = {"key": ("#f4f4f5", "#a1a1aa", "#18181b"),
        "LT": ("#dbeafe", "#3b82f6", "#1e3a8a"),
@@ -42,13 +52,16 @@ out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f}
        f'number = keymap position · label = POS_&lt;label&gt; in config/kinesis_positions.h · '
        f'IN = towards the middle, OUT = towards the edge</text>']
 
-for i, (w, h, x, y) in enumerate(keys):
-    px, py = MARGIN + x * S + PAD, MARGIN + TITLE + y * S + PAD
+for i, (w, h, x, y, r, rx, ry) in enumerate(keys):
+    px, py = MARGIN + (x - X0) * S + PAD, MARGIN + TITLE + (y - Y0) * S + PAD
     pw, ph = w * S - 2 * PAD, h * S - 2 * PAD
     name = alias.get(i)
     kind = name.split("_")[0] if name else "key"
     fill, stroke, ink = COL.get(kind, COL["key"])
     cx, cy = px + pw / 2, py + ph / 2
+    rot = (f' transform="rotate({r / 100:g} {MARGIN + (rx - X0) * S:.1f} '
+           f'{MARGIN + TITLE + (ry - Y0) * S:.1f})"' if r else "")
+    out.append(f'<g{rot}>')
     out.append(f'<rect x="{px:.1f}" y="{py:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="5" '
                f'fill="{fill}" stroke="{stroke}" stroke-width="1.2"/>')
     out.append(f'<text x="{px + 4:.1f}" y="{py + 11:.1f}" font-size="9" fill="{stroke}">{i}</text>')
@@ -63,6 +76,7 @@ for i, (w, h, x, y) in enumerate(keys):
     else:
         out.append(f'<text x="{cx:.1f}" y="{cy + 5:.1f}" font-size="12" font-weight="bold" '
                    f'text-anchor="middle" fill="{ink}">{escape(primary[i])}</text>')
+    out.append('</g>')
 
 ly = H - MARGIN
 lx = MARGIN

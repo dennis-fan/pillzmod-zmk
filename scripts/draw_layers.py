@@ -19,7 +19,7 @@ import json
 import re
 import sys
 
-from dtsparse import ROOT, angle_block, c_defines, keymap_layers, split_bindings, strip_comments
+from dtsparse import ROOT, c_defines, keymap_layers, physical_keys, split_bindings, strip_comments
 
 KEYMAP = ROOT / "config/pillzmod_pro.keymap"
 LAYOUT = ROOT / "module/boards/shields/pillzmod_pro/pillzmod_pro-layouts.dtsi"
@@ -139,8 +139,7 @@ def build() -> str:
     lname = [shown.get(n, n) for n in nodes]
     names = {k: int(v) for k, v in defs.items() if k.startswith("LAYER_") and v.isdigit()}
 
-    geo = [list(map(int, m)) for m in re.findall(
-        r"&key_physical_attrs\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)", strip_comments(LAYOUT.read_text()))]
+    geo = [list(k) for k in physical_keys(LAYOUT)]  # w h x y rot rx ry
     if len(geo) != 89 or any(len(b) != 89 for b in layers.values()):
         sys.exit("draw_layers: expected 89 keys in the layout and in every layer")
 
@@ -236,7 +235,11 @@ li.combo:hover{background:var(--bg)}
 {
 const D=__DATA__;
 const S=.62,P=2.5,M=10,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const W=Math.max(...D.geo.map(([w,h,x])=>x+w))*S+2*M,H=Math.max(...D.geo.map(([w,h,x,y])=>y+h))*S+2*M;
+// Keys rotate by r/100 degrees (clockwise) around (rx,ry), as in ZMK's physical layout.
+const rot=([w,h,x,y,r,rx,ry])=>{const a=r/100*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+  return [[x,y],[x+w,y],[x,y+h],[x+w,y+h]].map(([px,py])=>[rx+(px-rx)*c-(py-ry)*s,ry+(px-rx)*s+(py-ry)*c])};
+const pts=D.geo.flatMap(rot),X0=Math.min(...pts.map(p=>p[0])),Y0=Math.min(...pts.map(p=>p[1]));
+const W=(Math.max(...pts.map(p=>p[0]))-X0)*S+2*M,H=(Math.max(...pts.map(p=>p[1]))-Y0)*S+2*M;
 const kb=document.getElementById('kb');kb.setAttribute('viewBox',`0 0 ${W} ${H}`);
 let cur=0;
 const legend=(l,p)=>{const k=D.keys[l][p];return k.t||k.f||'K'+p};
@@ -244,10 +247,11 @@ const fit=(s,w)=>{const n=[...s].length,f=Math.min(15,(w-8)/(n*.62));return Math
 function draw(){
   const ks=D.keys[cur],reach=new Set(cur?D.reach[cur].map(r=>r.p):[]);
   let o='';
-  D.geo.forEach(([w,h,x,y],p)=>{
-    const k=ks[p],X=M+x*S+P,Y=M+y*S+P,KW=w*S-2*P,KH=h*S-2*P,cx=X+KW/2;
+  D.geo.forEach(([w,h,x,y,r,rx,ry],p)=>{
+    const k=ks[p],X=M+(x-X0)*S+P,Y=M+(y-Y0)*S+P,KW=w*S-2*P,KH=h*S-2*P,cx=X+KW/2;
+    const tf=r?` transform="rotate(${r/100} ${M+(rx-X0)*S} ${M+(ry-Y0)*S})"`:'';
     const cls=['k',k.c||'',reach.has(p)?'reach':''].join(' ');
-    o+=`<g class="${cls}" data-p="${p}"><rect class="cap" x="${X}" y="${Y}" width="${KW}" height="${KH}" rx="6"/>`;
+    o+=`<g class="${cls}" data-p="${p}"${tf}><rect class="cap" x="${X}" y="${Y}" width="${KW}" height="${KH}" rx="6"/>`;
     o+=`<text class="num" x="${X+4}" y="${Y+10}">${p}</text>`;
     const hasH=!!k.h, ty=hasH?Y+KH/2-2:Y+KH/2+5;
     if(k.c==='trans'){if(k.f)o+=`<text class="f" x="${cx}" y="${Y+KH/2+5}" font-size="${fit(k.f,KW)}">${esc(k.f)}</text>`;}
