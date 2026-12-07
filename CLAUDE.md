@@ -112,7 +112,28 @@ behaviour appears. `draw_layers.py --check` fails if the page is stale.
 To eyeball it without a browser tool:
 `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --screenshot=out.png --window-size=1500,1050 "file://$PWD/docs/layers.html#Cursor"`
 
-## Checks and tests
+## KeyPeek live layer overlay (LF only, this branch)
+
+[KeyPeek](https://github.com/srwi/keypeek) is a desktop overlay that follows
+the active layer in real time. It reads the keymap from the board through
+Studio, and the active layers and key presses over Raw HID. It's tested and
+working on the owner's Apple Silicon Mac **over Bluetooth** (2026-12-07,
+KeyPeek 0.11.1). macOS accepted the Raw HID interface over BLE without
+re-pairing.
+
+- Modules (pinned in `config/west.yml`): `zzeneg/zmk-raw-hid`,
+  `srwi/zmk-keypeek-layer-notifier`.
+- `build.yaml`: LF builds with shield `pillzmod_pro raw_hid_adapter` and
+  `-DCONFIG_ZMK_KEYPEEK_LAYER_NOTIFIER=y`. The notifier **defaults to on and
+  selects Raw HID**, so it's turned off in `pillzmod_pro.conf`, for
+  `settings_reset` and in test builds (`run_tests.py`). Without that, SEA,
+  REG and `settings_reset` would get Raw HID with no USB HID device for it.
+- To add a board: copy LF's shield and cmake-args. Optional:
+  `CONFIG_ZMK_KEYPEEK_STUDIO_HID_RPC` (on by default) tunnels Studio over Raw
+  HID.
+- The notifier also sends a Raw HID report on every key press/release (for
+  KeyPeek's key highlighting). That's a small extra BLE cost.
+
 
 - `check_positions.py`: every position 0–88 named and in one hand group;
   thumb/pedal shape names match the physical layout.
