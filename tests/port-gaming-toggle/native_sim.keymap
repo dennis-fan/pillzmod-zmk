@@ -1,0 +1,16 @@
+/* B + bottom-row K69 toggles the Gaming layer; B's spot sends F there. */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_B, 10)
+    PRESS(POS_RGHT, 10)
+    RELEASE(POS_B, 10)
+    RELEASE(POS_RGHT, 300)
+    TAP(POS_B, 50)
+    PRESS(POS_B, 10)
+    PRESS(POS_RGHT, 10)
+    RELEASE(POS_B, 10)
+    RELEASE(POS_RGHT, 300)
+    TAP(POS_B, 50)
+)

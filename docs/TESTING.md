@@ -69,7 +69,7 @@ Fill in the date/firmware commit as you go. Use a key tester such as
 
 ### Studio (Step 5)
 
-- [ ] `HRM left` / `HRM right` show in Studio's behaviour list
+- [ ] The TailorKey home-row mods (`HRM_left_index_v1_TKZ`, ...) show in Studio's behaviour list
 - [ ] Remap a key in Studio, power-cycle: change persists
 - [ ] Reflash the same firmware: note whether the Studio change survived
 - [ ] Desktop Studio app works over Bluetooth with Wi-Fi off

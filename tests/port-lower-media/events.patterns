@@ -1,0 +1,2 @@
+s/.*hid_listener_keycode_\(pressed\|released\)/kp_\1/p
+s/.*\(layer_changed: .*\)/\1/p

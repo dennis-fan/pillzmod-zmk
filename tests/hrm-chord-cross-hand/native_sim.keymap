@@ -1,10 +1,16 @@
-/* Deliberate chord: hold F, tap U (other hand), release F -> Shift+U,
- * well before the tapping term expires. This is how shortcuts are typed. */
+/* Cross-hand chords with TailorKey's tap-preferred home-row mods:
+ * 1) hold F 50 ms, tap U  -> "fu"       (fast typing across hands stays letters)
+ * 2) hold F 250 ms, tap U -> Shift+U    (held past F's 190 ms tapping term)
+ * This is how shortcuts are typed: hold the mod a moment, then the key. */
 #include "../../config/pillzmod_pro.keymap"
 #include "../common.h"
 
 KINESIS_MOCK_KSCAN(
     PRESS(POS_F, 50)
+    TAP(POS_U, 50)
+    RELEASE(POS_F, 400)
+
+    PRESS(POS_F, 250)
     TAP(POS_U, 50)
     RELEASE(POS_F, 400)
 )

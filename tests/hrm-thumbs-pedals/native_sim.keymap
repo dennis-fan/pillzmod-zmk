@@ -1,15 +1,14 @@
 /* Thumb keys and pedals count as the other hand for both sides:
- * hold F + tap left big thumb (Space)  -> Shift+Space
- * hold J + tap pedal 1 (sends A)       -> Shift+A
- * (POS_BSPC names the key position by its stock legend; it now sends Space.) */
+ * hold F + tap left big outer thumb (Space) -> Shift+Space
+ * hold J + tap pedal 1 (sends A)            -> Shift+A */
 #include "../../config/pillzmod_pro.keymap"
 #include "../common.h"
 
 KINESIS_MOCK_KSCAN(
-    PRESS(POS_F, 50)
-    TAP(POS_BSPC, 50)
+    PRESS(POS_F, 250)
+    TAP(POS_LT_BIG_OUT, 50)
     RELEASE(POS_F, 400)
-    PRESS(POS_J, 50)
+    PRESS(POS_J, 250)
     TAP(POS_PED1, 50)
     RELEASE(POS_J, 400)
 )

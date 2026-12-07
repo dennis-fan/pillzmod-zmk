@@ -29,7 +29,7 @@ results = []
 for case in cases:
     build = ROOT / ".build" / "tests" / case.name
     cmd = ["west", "build", "-p", "-s", str(ROOT / "zmk/app"), "-d", str(build),
-           "-b", "native_sim//zmk_test_mock", "--", "-DCONFIG_ASSERT=y", f"-DZMK_CONFIG={case}"]
+           "-b", "native_sim//zmk_test_mock", "--", "-DCONFIG_ASSERT=y", "-DCONFIG_ZMK_POINTING=y", f"-DZMK_CONFIG={case}"]
     log = build.parent / f"{case.name}.build.log"
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("w") as f:

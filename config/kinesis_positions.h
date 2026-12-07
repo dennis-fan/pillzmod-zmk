@@ -20,9 +20,10 @@
  *                    ╰──────────────────────╯     ╰──────────────────────╯
  *  Foot pedals (J9 header): 86 PED1  87 PED2  88 PED3
  *
- * KEYS_L / KEYS_R / THUMBS feed the timeless home-row mods'
- * hold-trigger-key-positions. scripts/check_positions.py verifies that every
- * position 0..88 is in exactly one group.
+ * KEYS_L / KEYS_R / THUMBS group the keys by hand. (The ported Glove80
+ * home-row mods get their hold-trigger-key-positions from the Glove80 export,
+ * translated by scripts/port_glove80.py.) scripts/check_positions.py verifies
+ * that every position 0..88 is in exactly one group.
  */
 
 #pragma once

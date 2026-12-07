@@ -7,17 +7,20 @@ the stock `pro_zmk_studio.uf2` came from.
 
 What it adds over the stock firmware:
 
-- **urob's timeless home-row mods** on `A S D F` / `J K L ;`
-  (Ctrl · Alt · Cmd · Shift, pinky → index)
-- **Mac-friendly thumbs**: Cmd/Alt on the left, Space + Backspace on the left
-  big keys, Enter on both right big keys
+- **My Glove80 layout, ported**: the layers, home-row mods, thumb keys and
+  combos of a Glove80 [TailorKey](https://github.com/moergo-sc) macOS layout
+  (HRM base, Typing, Cursor, Symbol, Gaming, Lower, Mouse), moved key by key
+  onto the Kinesis with [`scripts/port_glove80.py`](scripts/port_glove80.py)
+  and the map in [`docs/glove80-to-ka2.md`](docs/glove80-to-ka2.md)
+- **Kinesis keys kept**: function row, Keypad layer, Program layer and pedals
 - **Soft-off** on Program + F12 (hold 1 s); wake with the reset button
 - **ZMK Studio** (live remapping over USB or Bluetooth, incl. the desktop app)
 - A **local Docker build** and **automated tests** (simulated keyboard, no
   hardware needed) that run the same way in GitHub Actions
 
-Everything else matches the original layout, and `scripts/check_keymap.py`
-fails if anything drifts from it without being listed as intentional.
+`port_glove80.py --check` fails if the keymap no longer matches the Glove80
+export, and `scripts/check_keymap.py` fails if the Kinesis-only keys drift
+from the stock layout without being listed as intentional.
 
 ## Using it
 
@@ -45,11 +48,15 @@ re-pair the keyboard on your computer.
 
 | Keys | Action |
 |---|---|
+| Main block, bottom row, thumbs | Glove80 layout, see [`docs/glove80-to-ka2.md`](docs/glove80-to-ka2.md) |
 | Hold `A` `S` `D` `F` | Ctrl / Alt / Cmd / Shift (left) |
 | Hold `J` `K` `L` `;` | Shift / Cmd / Alt / Ctrl (right) |
-| Left thumbs | Cmd, Alt · Home, End · **Space**, **Backspace** |
-| Right thumbs | Cmd, Ctrl · PgUp, PgDn · **Enter**, **Enter** |
+| Left big thumbs | **Space** (hold: Cursor) · **Backspace** (hold: Symbol) |
+| Right big thumbs | **Delete** (hold: Mouse) · **Enter** (hold: Symbol) |
+| Caps Lock key | Esc (hold: Ctrl) |
+| Function row | Esc, F1–F12, PrtSc, ScrLk, Pause (stock) |
 | Keypad | Toggle numpad layer |
+| Program + T / Program + H | Typing layer (no home-row mods) / back to the HRM layer |
 | Program + Esc | Unlock ZMK Studio |
 | Program + F1–F4 | Bluetooth profile 1–4 |
 | Program + F9 | Clear all Bluetooth pairings |
@@ -57,10 +64,14 @@ re-pair the keyboard on your computer.
 | Program + `-` | Bootloader (for flashing) |
 | Pedals 1–3 | `A` `B` `C` (placeholders, same as stock) |
 
-Home-row mods become modifiers only when combined with a key on the **other**
-hand (or a thumb key / pedal), or when held over 280 ms. Same-hand rolls and
-fast typing always produce letters. Tuning lives at the top of
-`config/pillzmod_pro.keymap`.
+Home-row mods use TailorKey's per-finger timing: hold past 190 / 210 / 240 /
+280 ms (index / middle / ring / pinky), then press a key on the **other**
+hand (or a thumb key / pedal). Shorter presses and same-hand rolls stay
+letters. The Kinesis Shift keys carry `=` and PgUp, as on the Glove80.
+
+To change the layout, edit it in the Glove80 Layout Editor, export the
+`.keymap`, and run `just port path/to/export.keymap`, then `just all`.
+Don't edit the GENERATED block of `config/pillzmod_pro.keymap` by hand.
 
 ### Key positions
 
@@ -78,7 +89,9 @@ physical layout).
 
 Install the [ZMK Studio](https://zmk.studio/download) desktop app. It works
 offline and over Bluetooth. Press **Program + Esc** to unlock. The home-row
-mod behaviours show up as *HRM left* / *HRM right*.
+mods show up under their TailorKey names (`HRM_left_index_v1_TKZ`, ...).
+Studio edits sit on top of the ported layout; the next `just port` and
+flash doesn't include them, so put lasting changes in the Glove80 layout.
 
 Studio edits are stored **on the keyboard**, not in this repo, so reflashing
 or a settings reset can drop them. For permanent changes, edit
@@ -106,16 +119,17 @@ checks, `just build` and `just test` on every push, and uploads the `.uf2`s.
 
 ```
 config/
-  pillzmod_pro.keymap    keymap (layers, home-row mods, soft-off)
-  pillzmod_pro.conf      Studio + soft-off
+  pillzmod_pro.keymap    keymap: GENERATED Glove80 port + Keypad/System layers
+  pillzmod_pro.conf      Studio, soft-off, mouse keys
   kinesis_positions.h    POS_* names for all 89 keys + hand groups
   west.yml               pinned ZMK main, zmk-helpers, Zephyr modules
 module/                  the pillzmod_pro shield, as a Zephyr module
   boards/shields/pillzmod_pro/
 reference/dcpedit/       untouched original shield, the baseline for checks
+reference/glove80/       the Glove80 export the layers are ported from
 tests/                   ZMK behaviour tests (native_sim)
-scripts/                 build / test / check / flash helpers
-docs/                    PLAN.md (port plan), TESTING.md (incl. hardware checklist)
+scripts/                 build / test / check / flash / port_glove80 helpers
+docs/                    glove80-to-ka2.md/.html (key map), PLAN.md, TESTING.md
 ```
 
 ## Notes and known limitations
@@ -136,6 +150,8 @@ docs/                    PLAN.md (port plan), TESTING.md (incl. hardware checkli
 
 - [dcpedit/pillzmod](https://github.com/dcpedit/pillzmod) for the PCB and the
   original ZMK shield ([dcpedit/zmk@pillzmod](https://github.com/dcpedit/zmk/tree/pillzmod))
-- [urob/zmk-config](https://github.com/urob/zmk-config) and
-  [urob/zmk-helpers](https://github.com/urob/zmk-helpers) for timeless home-row mods
+- [MoErgo](https://www.moergo.com/) / TailorKey for the Glove80 layout this
+  keymap is ported from
+- [urob/zmk-config](https://github.com/urob/zmk-config) for the home-row mod
+  approach used before the Glove80 port
 - [ZMK](https://zmk.dev)
