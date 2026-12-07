@@ -116,10 +116,18 @@ To eyeball it without a browser tool:
 
 [KeyPeek](https://github.com/srwi/keypeek) is a desktop overlay that follows
 the active layer in real time. It reads the keymap from the board through
-Studio, and the active layers and key presses over Raw HID. It's tested and
-working on the owner's Apple Silicon Mac **over Bluetooth** (2026-12-07,
-KeyPeek 0.11.1). macOS accepted the Raw HID interface over BLE without
-re-pairing.
+Studio, and the active layers and key presses over Raw HID.
+
+**Works over USB only** (owner's Apple Silicon Mac, KeyPeek 0.11.1,
+2026-12-07). Over Bluetooth, macOS does expose the Raw HID interface, and
+KeyPeek lists the board ("ZMK BLE") and reports when Studio is locked. But
+after unlocking, reading the keymap over Studio-over-BLE **freezes the
+keyboard** until it's power-cycled. KeyPeek then shows "The keyboard did not
+respond over Bluetooth". Raising the BLE TX buffers (10 × 251 bytes) and
+turning off `ZMK_KEYPEEK_STUDIO_HID_RPC` didn't help. The owner dropped the
+Bluetooth investigation. Untested next steps: try ZMK Studio's desktop app
+over BLE to see whether it's KeyPeek or Studio-over-BLE in general, then a
+USB-logging build with output forced to BLE.
 
 - Modules (pinned in `config/west.yml`): `zzeneg/zmk-raw-hid`,
   `srwi/zmk-keypeek-layer-notifier`.
