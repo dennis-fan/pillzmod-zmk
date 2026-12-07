@@ -564,10 +564,10 @@
  * Soft-off (Program + F12). Must be held for 1 s so a stray press can't turn
  * the keyboard off. Needs CONFIG_ZMK_PM_SOFT_OFF=y (pillzmod_pro.conf).
  *
- * Waking: press the reset button. Waking from a key press is not configured:
- * the matrix columns are driven through the 74HC595, which can't be put in
- * the "all columns active" state ZMK's wakeup trigger needs, so key wake
- * would need hardware testing first. See README.
+ * Waking: press the reset button. Key-press wake isn't configured: the
+ * 74HC595 that drives the matrix columns is powered from the switched VCC
+ * (EXT_POWER), which ZMK turns off at power-down. A firmware-only fix
+ * probably exists but is descoped; see the README note.
  */
 &soft_off {
     hold-time-ms = <1000>;

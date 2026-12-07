@@ -38,13 +38,20 @@ test-accept filter="":
 check:
     python3 scripts/check_positions.py
     python3 scripts/port_glove80.py --check
+    python3 scripts/draw_layers.py --check
     python3 scripts/check_shield.py
     python3 scripts/check_keymap.py
+    python3 scripts/check_essentials.py
     python3 scripts/check_devicetree.py
 
 # Port a Glove80 Layout Editor export into the keymap (no export: regenerate from reference/glove80/)
 port export="":
     python3 scripts/port_glove80.py {{ export }}
+    python3 scripts/draw_layers.py
+
+# Redraw docs/layers.html (interactive layer view) from the keymap
+layers:
+    python3 scripts/draw_layers.py
 
 # Everything CI runs
 all: build test check
