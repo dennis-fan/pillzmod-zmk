@@ -131,6 +131,56 @@ docs/                    PLAN.md (port plan), TESTING.md (incl. hardware checkli
   signature in `leds.c` (Zephyr ≥ 3.4) and a mismatched matrix-transform label.
   The matrix, pins, shift register and LEDs are otherwise identical to the
   original, which `scripts/check_shield.py` enforces.
+- **The piezo buzzer (BZ1) can't work with a Nice!Nano.** On the Pro PCB it
+  sits on pad 25 (`/BUZ`, Elite-C pin B7). The Nice!Nano has no pin there:
+  its three extra pins (P1.01, P1.02, P1.07) drive the Caps/Num/Scroll LEDs.
+  The keypad LED (pad 29) has the same problem.
+- **Foot pedals need no extra pins.** The J9 header feeds the matrix through
+  D6-D8 on rows 0-2, so all three work on a Nice!Nano. Use normally-open
+  pedals: a normally-closed one reads as a key held down forever, which also
+  drains the battery.
+
+## Troubleshooting
+
+### Another keyboard repeats characters while a ZMK board is connected (macOS + Karabiner)
+
+**Symptom:** a *different* keyboard, even a wired USB one, randomly types
+bursts like `dddddddddd`, but only while a ZMK board is connected over
+Bluetooth. The ZMK board itself types fine, and other Bluetooth keyboards
+don't cause it.
+
+**Cause:** [Karabiner-Elements](https://karabiner-elements.pqrs.org/) grabs
+every keyboard and sends all their events through one queue. It also keeps
+the Caps Lock LED in sync on each keyboard it grabs, and the ZMK board accepts
+LED updates (`CONFIG_ZMK_HID_INDICATORS`, for the lock lights). ZMK lets the
+board skip up to 30 Bluetooth check-ins in a row to save battery
+(`CONFIG_BT_PERIPHERAL_PREF_LATENCY=30`), so an LED write from the Mac can
+take about half a second to arrive. While Karabiner waits, other keyboards'
+key releases are held up, and macOS auto-repeats the pressed key. The faster
+your key repeat settings, the more often you'll see it.
+
+**Fix:** Karabiner-Elements → Devices → `KA2-ZMK__*` → turn off
+**Manipulate caps lock LED**. All three boards share the same vendor/product ID
+(`0x1D50:0x615E`), so one setting covers them. The resulting entry in
+`~/.config/karabiner/karabiner.json` is:
+
+```json
+{"identifiers": {"is_keyboard": true, "vendor_id": 7504, "product_id": 24926},
+ "manipulate_caps_lock_led": false}
+```
+
+If that isn't enough, a firmware-side fix is
+`CONFIG_BT_PERIPHERAL_PREF_LATENCY=0`, which makes the board accept writes
+immediately but uses more battery.
+
+**Ruled out while debugging:** a slower connection interval (15-30 ms,
+which meets Apple's accessory guidelines), turning off ZMK battery reporting,
+radio interference, and the ZMK board's own switches.
+
+### A board shows its old name in Bluetooth settings
+
+After flashing a different `KA2-ZMK__*` build, remove the keyboard from the
+host's Bluetooth settings and pair again. The host caches the old name.
 
 ## Credits
 
