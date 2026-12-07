@@ -77,3 +77,14 @@ def resolve_int(defs: dict[str, str], tok: str) -> int:
     while not tok.isdigit():
         tok = defs[tok]
     return int(tok)
+
+
+def physical_keys(path: Path) -> list[tuple[int, ...]]:
+    """`&key_physical_attrs w h x y rot rx ry` entries, in order.
+
+    Units as in ZMK: 1u = 100, rotation in hundredths of a degree (clockwise
+    positive), rx/ry the pivot. Negative values are written `(-2000)`.
+    """
+    text = strip_comments(path.read_text())
+    cells = re.findall(r"&key_physical_attrs((?:\s+(?:\(\s*-?\d+\s*\)|-?\d+)){7})", text)
+    return [tuple(int(v.strip("() ")) for v in re.findall(r"\(\s*-?\d+\s*\)|-?\d+", c)) for c in cells]
