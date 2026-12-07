@@ -1,0 +1,13 @@
+/* Lower (left upper inner thumb, G54 -> K75; hold): the Glove80's function
+ * row media keys sit on the KA2 function row in this layer only.
+ * F1 -> brightness down; F12 (no media key) still sends F12. */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_LT_TOP_IN, 250)
+    TAP(POS_F1, 50)
+    TAP(POS_F12, 50)
+    RELEASE(POS_LT_TOP_IN, 300)
+    TAP(POS_F1, 50)
+)

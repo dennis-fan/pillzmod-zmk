@@ -1,67 +1,77 @@
 #!/usr/bin/env python3
-"""Compare config/pillzmod_pro.keymap with dcpedit's original, key by key.
+"""Check the KA2-only parts of config/pillzmod_pro.keymap against dcpedit's
+original Kinesis keymap.
 
-Every difference must be listed in INTENTIONAL below, so an accidental edit
-(wrong position, dropped key, shifted row) fails CI while deliberate changes
-are documented in one place.
+Most of the keymap is ported from a Glove80 layout by scripts/port_glove80.py
+(checked by `port_glove80.py --check`). What stays Kinesis is checked here,
+key by key, so an accidental edit fails CI while deliberate changes are
+listed in one place (INTENTIONAL):
+  - the layer list: the ported Glove80 layers, then Keypad, then System
+  - on the base layer, the keys the Glove80 has no equivalent for: the
+    function row (Esc, F1-F12, PrtSc, ScrLk, Pause, Keypad, Program) and the
+    three pedals
+  - the Keypad and System layers
 """
 
 import sys
 
 from dtsparse import ROOT, c_defines, keymap_layers
+from port_glove80 import KA2_ONLY_BASE, SKIP_LAYERS, SRC
 
 P = {k: int(v) for k, v in c_defines(ROOT / "config/kinesis_positions.h").items() if k.startswith("POS_") and v.isdigit()}
+names = {v: k for k, v in P.items()}
+
+ported = [n for n in keymap_layers(SRC) if n not in SKIP_LAYERS]
+BASE = ported[0]
+HAND = ["device_layer", "system_layer"]
 
 # (layer, position) -> binding now expected there. Original binding is implied.
+# Layer numbers are resolved, so "&tog 7" is "&tog LAYER_Keypad".
 INTENTIONAL: dict[tuple[str, int], str] = {
-    # Step 3: timeless home-row mods, CAGS (pinky -> index), per user's layout
-    ("default_layer", P["POS_A"]): "&hml LCTRL A",
-    ("default_layer", P["POS_S"]): "&hml LALT S",
-    ("default_layer", P["POS_D"]): "&hml LGUI D",
-    ("default_layer", P["POS_F"]): "&hml LSHFT F",
-    ("default_layer", P["POS_J"]): "&hmr RSHFT J",
-    ("default_layer", P["POS_K"]): "&hmr RGUI K",
-    ("default_layer", P["POS_L"]): "&hmr LALT L",
-    ("default_layer", P["POS_SCLN"]): "&hmr RCTRL SEMI",
-    # User's thumb layout: Cmd on the left Ctrl key, Space/Backspace on the
-    # left big keys (Delete dropped), Enter on both right big keys.
-    ("default_layer", P["POS_LCTL"]): "&kp LGUI",
-    ("default_layer", P["POS_BSPC"]): "&kp SPACE",
-    ("default_layer", P["POS_DEL"]): "&kp BSPC",
-    ("default_layer", P["POS_SPC"]): "&kp ENTER",
-    # Step 4: soft-off on Program + F12 (hold 1 s, wake with reset button)
+    # Keypad and System moved up to layers 7 and 8, after the ported layers.
+    (BASE, P["POS_KPAD"]): "&tog 7",
+    (BASE, P["POS_PROG"]): "&mo 8",
+    # Soft-off on Program + F12 (hold 1 s, wake with the reset button)
     ("system_layer", P["POS_F12"]): "&soft_off",
+    # Program + T: Typing layer (home-row mods off). Program + H: back to the
+    # HRM base layer. Replaces the Glove80 Magic layer's layer switches.
+    ("system_layer", P["POS_T"]): "&to 1",
+    ("system_layer", P["POS_H"]): "&to 0",
 }
 
 orig = keymap_layers(ROOT / "reference/dcpedit/pillzmod_pro.keymap")
+orig[BASE] = orig.pop("default_layer")
 new = keymap_layers(ROOT / "config/pillzmod_pro.keymap")
 
-# Resolve numeric #defines used in bindings (e.g. "&tog KEYPAD" -> "&tog 1").
 nums = {k: v for k, v in c_defines(ROOT / "config/pillzmod_pro.keymap").items() if v.isdigit()}
 new = {layer: [" ".join(nums.get(t, t) for t in b.split()) for b in binds] for layer, binds in new.items()}
-names = {v: k for k, v in P.items()}
 
 errors = []
-if list(orig) != list(new):
-    errors.append(f"layer list changed: {list(orig)} -> {list(new)}")
+if list(new) != ported + HAND:
+    errors.append(f"layer list: expected {ported + HAND}, found {list(new)}")
+
+checked = {BASE: sorted(KA2_ONLY_BASE), **{layer: range(len(orig[layer])) for layer in HAND}}
 seen = set()
-for layer, binds in new.items():
-    old = orig.get(layer, [])
-    for i, b in enumerate(binds):
-        before = old[i] if i < len(old) else None
+for layer, positions in checked.items():
+    binds = new.get(layer, [])
+    if len(binds) != 89:
+        errors.append(f"{layer}: {len(binds)} bindings, expected 89")
+        continue
+    for i in positions:
+        before, now = orig[layer][i], binds[i]
         want = INTENTIONAL.get((layer, i))
         if want is not None:
             seen.add((layer, i))
-            if b != want:
-                errors.append(f"{layer}[{names.get(i, i)}]: expected intentional change to {want!r}, found {b!r}")
-        elif b != before:
-            errors.append(f"{layer}[{names.get(i, i)}]: {before!r} -> {b!r} (not listed in INTENTIONAL)")
+            if now != want:
+                errors.append(f"{layer}[{names.get(i, i)}]: expected intentional change to {want!r}, found {now!r}")
+        elif now != before:
+            errors.append(f"{layer}[{names.get(i, i)}]: {before!r} -> {now!r} (not listed in INTENTIONAL)")
 for key in INTENTIONAL.keys() - seen:
     errors.append(f"INTENTIONAL entry {key} not found in keymap")
 
 for e in errors:
     print(f"FAIL: {e}")
-total = sum(len(b) for b in new.values())
-print(f"check_keymap: {total} bindings in {len(new)} layers, {len(INTENTIONAL)} intentional changes - "
-      f"{'FAILED' if errors else 'OK'}")
+total = sum(len(p) for p in checked.values())
+print(f"check_keymap: {total} Kinesis bindings checked in {len(checked)} layers, "
+      f"{len(INTENTIONAL)} intentional changes - {'FAILED' if errors else 'OK'}")
 sys.exit(1 if errors else 0)

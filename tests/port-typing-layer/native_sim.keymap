@@ -1,0 +1,16 @@
+/* Program + T -> Typing layer: holding A types a plain "a" (no Ctrl).
+ * Program + H -> back to the HRM base layer. */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_PROG, 50)
+    TAP(POS_T, 50)
+    RELEASE(POS_PROG, 50)
+    PRESS(POS_A, 400)
+    RELEASE(POS_A, 50)
+    PRESS(POS_PROG, 50)
+    TAP(POS_H, 50)
+    RELEASE(POS_PROG, 50)
+    TAP(POS_A, 400)
+)

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glove80 to KA2 Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical reference for porting a keymap
+   IDEA a keymap porting sheet: the source board above the target board, every key wired by an arrow
+   PICTURE one SVG: G80 on top, KA2 below, 72 arrows; hover or tap lights one
+   COLOUR white ground, near-black ink, ultramarine left thumbs, green right thumbs, claret bottom row
+   TYPE Spectral 500 headings + Inter
+   LAYOUT title and readout across the top, the board drawing full width, tables of moved keys below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e8f0);--mute:light-dark(#6b6b78,#9a9ab0);--cap:light-dark(#f4f4f7,#1a1c2a);--edge:light-dark(#c8c9d2,#3a3d55);--lt:light-dark(#1d2bd8,#8f9bff);--rt:light-dark(#00875a,#3ed598);--br:light-dark(#990f3d,#ff7aa8);--ed:light-dark(#b25e00,#ffb547);--mn:light-dark(#8a8a99,#7c7c96);--tint:light-dark(#eef0ff,#20244a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:28px;margin-bottom:12px}
+.lede{max-width:68ch;color:var(--mute);margin:10px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:20px;padding:12px 16px;border:1px solid var(--edge);border-radius:10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2}
+#read{flex:1 1 420px;font-size:16px;min-height:1.55em}
+#read b{font-weight:600}
+#read .arrow{color:var(--mute);padding:0 8px}
+label{font-size:15px;white-space:nowrap;display:flex;gap:8px;align-items:center;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--lt)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto;margin-top:12px}
+#board{display:block;width:100%;min-width:900px;height:auto;touch-action:manipulation}
+#board text{font-family:Inter,system-ui,sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}
+.k1{font-size:14px;font-weight:500}.k2{font-size:11px;fill:var(--mute)!important}.kn{font-size:10px;fill:var(--mute)!important;text-anchor:start!important}
+.cap{font-family:Spectral,Georgia,serif!important;font-size:22px;text-anchor:start!important}
+.key rect{fill:var(--cap);stroke:var(--edge);stroke-width:1.2}
+.key{cursor:pointer}
+.key.off{cursor:default}.key.off rect{fill:none;stroke-dasharray:3 3}.key.off text{fill:var(--mute)}
+.key.tl rect{stroke:var(--lt)}.key.tr rect{stroke:var(--rt)}.key.b rect{stroke:var(--br)}.key.e rect{stroke:var(--ed)}
+.key:hover rect,.key.on rect{fill:var(--tint);stroke-width:3}
+.ar{fill:none;stroke-width:1.6;opacity:.22;pointer-events:none;transition:opacity .12s}
+.ar.x{stroke-dasharray:6 5}
+.hideall .ar{opacity:0}
+.focus .ar{opacity:.05}
+.focus .ar.on,.hideall .ar.on{opacity:1;stroke-width:3.2}
+.h-m{fill:var(--mn)}.h-e{fill:var(--ed)}.h-b{fill:var(--br)}.h-tl{fill:var(--lt)}.h-tr{fill:var(--rt)}
+.g-m{stroke:var(--mn)}.g-e{stroke:var(--ed)}.g-b{stroke:var(--br)}.g-tl{stroke:var(--lt)}.g-tr{stroke:var(--rt)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:32px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--edge);padding:6px 8px}
+td{border-bottom:1px solid color-mix(in srgb,var(--edge) 60%,transparent);padding:7px 8px;vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover,tbody tr.on{background:var(--tint)}
+td code{font:13px ui-monospace,Menlo,monospace;white-space:nowrap}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.notes{max-width:70ch}.notes li{margin-bottom:8px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){.ar{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+<h1>Glove80 → KA2 key map</h1>
+<p class="lede">Each Glove80 key's arrow points to where it lands on the Kinesis Advantage2. Hover or tap a key on either board to trace it. <b>G</b> numbers are Glove80 ZMK key positions (0–79). <b>K</b> numbers are this repo's KA2 positions (0–88), as in <code>config/kinesis_positions.h</code>. Dashed keys aren't mapped: both function rows, the Glove80's Magic and PgDn, and the KA2's pedals. The KA2 keeps its current bindings there, including the Program key.</p>
+<div class="bar"><div id="read">Hover or tap a key to see where it goes.</div>
+<label><input type="checkbox" id="all" checked> Show all arrows</label></div>
+<div class="legend"><span><i style="background:var(--mn)"></i>Same spot</span><span><i style="background:var(--ed)"></i>Outer column (KA2 stock legend differs)</span><span><i style="background:var(--br)"></i>Bottom row</span><span><i style="background:var(--lt)"></i>Left thumb</span><span><i style="background:var(--rt)"></i>Right thumb</span></div>
+<div class="scroll"><svg id="board" viewBox="0 0 1190 1165" role="img" aria-label="Glove80 keyboard above a Kinesis Advantage2, with arrows from each Glove80 key to its Advantage2 position"></svg></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div><h2>Keys that move</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Glove80 key</th><th>Base binding</th><th>KA2 position</th><th>KA2 stock</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<div class="notes"><h2>Why this mapping</h2><ul>
+<li><b>Main block is 1:1.</b> Glove80 rows 1–4 (numbers to Z/B, six columns per hand) land on the same KA2 rows and columns, so your home-row mods stay on A S D F / J K L ;.</li>
+<li><b>Busiest thumbs go to the big keys.</b> Your Glove80 lower-arc outer and middle keys (Space, Backspace, Enter, Delete) go to the KA2's tall keys, keeping the same outer/inner order. This also matches your current KA2 thumbs.</li>
+<li><b>Upper arc:</b> outer goes to the KA2's top outer key (K74 / K77). Inner goes to top inner (K75 / K76). Middle goes to the inner column's middle key (K78 / K79, stock Home / PgUp). The lower arc's inner key goes below it (K82 / K83).</li>
+<li><b>The bottom row lines up by column.</b> The Glove80 has 5 bottom keys per hand and the KA2 has 4. The extra outer key on each side, Magic (G64) and PgDn (G79), isn't ported. The KA2 keeps its Program key for bootloader, Bluetooth and soft-off.</li>
+<li><b>Thumb icons.</b> The Glove80's angled thumb keys draw ⌃ ⌥ ⌘ rotated, and I read them as Ctrl, Alt and Cmd. Check those three against your layout.</li>
+</ul></div>
+</div></section>
+
+<script>
+{
+const S=.5,GX=i=>40+(i-219)*S,GY=i=>50+(i-95)*S,KX=i=>40+(i-45)*S,KY=i=>610+(i-136)*S;
+const NM="ESC F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 PSCR SLCK PAUS KPAD PROG EQL N1 N2 N3 N4 N5 N6 N7 N8 N9 N0 MINS TAB Q W E R T Y U I O P BSLS CAPS A S D F G H J K L SCLN QUOT LSFT Z X C V B N M COMM DOT SLSH RSFT GRV INS LEFT RGHT UP DOWN LBRC RBRC LCTL LALT RGUI RCTL HOME PGUP BSPC DEL END PGDN ENT SPC PED1 PED2 PED3".split(' ');
+const SHAPE={74:'LT_TOP_OUT',75:'LT_TOP_IN',78:'LT_MID',82:'LT_LOW',80:'LT_BIG_OUT',81:'LT_BIG_IN',76:'RT_TOP_IN',77:'RT_TOP_OUT',79:'RT_MID',83:'RT_LOW',84:'RT_BIG_IN',85:'RT_BIG_OUT',86:'PED_L',87:'PED_M',88:'PED_R'};
+const posName=p=>'POS_'+(SHAPE[p]||NM[p]);
+/* KA2 geometry in docs/positions.png pixels: [x, y, w, h] centres */
+const K={};
+for(let i=0;i<9;i++)K[i]=[86+93*i,193,84,114];
+for(let i=9;i<18;i++)K[i]=[1481+93*(i-9),193,84,114];
+const KL=[117,257,381,505,629,753],KR=[1559,1683,1807,1931,2055,2195],KRY=[318,442,566,690];
+for(let r=0;r<4;r++)for(let c=0;c<6;c++){K[[18,30,42,54][r]+c]=[KL[c],KRY[r],c?114:146,114];K[[24,36,48,60][r]+c]=[KR[c],KRY[r],c==5?146:114,114]}
+[257,381,505,629].forEach((x,i)=>K[66+i]=[x,814,114,114]);
+[1683,1807,1931,2055].forEach((x,i)=>K[70+i]=[x,814,114,114]);
+Object.assign(K,{74:[939,814,114,114],75:[1063,814,114,114],76:[1249,814,114,114],77:[1373,814,114,114],78:[1063,937,114,114],79:[1249,937,114,114],80:[815,999,114,236],81:[939,999,114,236],82:[1063,1061,114,114],83:[1249,1061,114,114],84:[1373,999,114,236],85:[1497,999,114,236],86:[117,1108,146,206],87:[272,1108,146,206],88:[427,1108,146,206]});
+/* Glove80 keys in your screenshot's pixels: [label, x, y, rotation, KA2 pos, group, g80 name] */
+const G=[];
+const LX=[275,400,525,650,775,900],RX=[1770,1895,2020,2145,2270,2395];
+const LL=[["` ~","1","2","3","4","5"],["Tab","Q","W","E","R","T"],["Esc / ⌃ hold","A / ⌃ hold","S / ⌥ hold","D / ⌘ hold","F / ⇧ hold","G"],["=","Z","X","C","V","B"]];
+const RL=[["6","7","8","9","0","-"],["Y","U","I","O","P","\\"],["H","J / ⇧ hold","K / ⌘ hold","L / ⌥ hold","; / ⌃ hold","'"],["N","M",",",".","/","PgUp"]];
+for(let r=0;r<4;r++)for(let c=0;c<6;c++){
+  G.push([LL[r][c],LX[c],(c<2?[281,405,530,655]:[219,343,468,593])[r],0,[18,30,42,54][r]+c,c?'m':'e','left row '+(r+1)+' col '+(c+1),[10,22,34,46][r]+c]);
+  G.push([RL[r][c],RX[c],(c<4?[219,343,468,593]:[281,405,530,655])[r],0,[24,36,48,60][r]+c,c==5?'e':'m','right row '+(r+1)+' col '+(c+1),[16,28,40,58][r]+c]);
+}
+/* Magic (G64) and PgDn (G79) are left unmapped: the KA2 keeps its own Program key and pedals. */
+G.push(["Magic",275,780,0,null,'x','left bottom col 1',64],["←",400,780,0,66,'b','left bottom col 2',65],["→",525,718,0,67,'b','left bottom col 3',66],["1 / ⏎",650,718,0,68,'b','left bottom col 4 (press-two)',67],["⌘ / Cursor",775,718,0,69,'b','left bottom col 5 (mod-tab chord)',68]);
+G.push(["↑",1895,718,0,70,'b','right bottom col 2',75],["↓",2020,718,0,71,'b','right bottom col 3',76],["[ {",2145,718,0,72,'b','right bottom col 4',77],["] }",2270,780,0,73,'b','right bottom col 5',78],["PgDn",2395,780,0,null,'x','right bottom col 6',79]);
+G.push(["⌘ / Cursor",1030,710,20,74,'tl','left thumb upper outer',52],["⌘",1150,765,30,78,'tl','left thumb upper middle (mod grave)',53],["Lower",1255,840,45,75,'tl','left thumb upper inner',54],["Space / Cursor",912,815,15,80,'tl','left thumb lower outer',69],["Bksp / Symbol",1035,872,30,81,'tl','left thumb lower middle',70],["⌘",1157,957,45,82,'tl','left thumb lower inner',71]);
+G.push(["⌃",1427,840,-45,76,'tr','right thumb upper inner',55],["⌘",1535,762,-30,79,'tr','right thumb upper middle',56],["Caps / Word",1652,712,-20,77,'tr','right thumb upper outer (caps word)',57],["⌥",1515,962,-45,83,'tr','right thumb lower inner',72],["Del / Mouse",1632,875,-30,84,'tr','right thumb lower middle',73],["Enter / Symbol",1757,812,-15,85,'tr','right thumb lower outer',74]);
+const GF=[["F1",275,157],["F2",400,157],["F3",525,95],["F4",650,95],["F5",775,95],["F6",1895,95],["F7",2020,95],["F8",2145,95],["F9",2270,157],["F10",2395,157]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const txt=(x,y,label)=>{const l=String(label).split(' / ');return l.length>1?`<text x="${x}" y="${y-2}" class="k1">${esc(l[0])}</text><text x="${x}" y="${y+14}" class="k2">${esc(l[1])}</text>`:`<text x="${x}" y="${y+5}" class="k1">${esc(l[0])}</text>`};
+const cls={m:'',e:'e',b:'b',tl:'tl',tr:'tr',x:''};
+let out=`<text class="cap" x="40" y="22">Glove80</text><text class="cap" x="40" y="596">Kinesis Advantage2</text>`;
+const gTag=(X,Y,rot,n)=>rot?`<text x="${X}" y="${Y-15}" class="kn" style="text-anchor:middle">G${n}</text>`:`<text x="${X-23}" y="${Y-16}" class="kn">G${n}</text>`;
+GF.forEach(([l,x,y],n)=>{const X=GX(x),Y=GY(y);out+=`<g class="key off"><rect x="${X-28}" y="${Y-28}" width="56" height="56" rx="7"/>${gTag(X,Y,0,n)}${txt(X,Y+4,l)}</g>`});
+const byPos={};G.forEach((g,i)=>{if(g[4]!==null)byPos[g[4]]=i});
+const kTag=(X,Y,W,H,p)=>`<text x="${X-W/2+5}" y="${Y-H/2+12}" class="kn">K${p}</text>`;
+let keysK='';
+for(let p=0;p<89;p++){const [x,y,w,h]=K[p],X=KX(x),Y=KY(y),W=w*S,H=h*S,i=byPos[p];
+  if(i===undefined){keysK+=`<g class="key off"><rect x="${X-W/2}" y="${Y-H/2}" width="${W}" height="${H}" rx="7"/>${kTag(X,Y,W,H,p)}${txt(X,Y+4,NM[p])}</g>`;continue}
+  keysK+=`<g class="key ${cls[G[i][5]]}" data-m="${i}"><rect x="${X-W/2}" y="${Y-H/2}" width="${W}" height="${H}" rx="7"/>${kTag(X,Y,W,H,p)}${txt(X,Y+4,G[i][0])}</g>`}
+let keysG='',arrows='';
+G.forEach(([l,x,y,rot,p,grp,,gp],i)=>{const X=GX(x),Y=GY(y);
+  if(p===null){keysG+=`<g class="key off"><rect x="${X-28}" y="${Y-28}" width="56" height="56" rx="7"/>${gTag(X,Y,0,gp)}${txt(X,Y+4,l)}</g>`;return}
+  keysG+=`<g class="key ${cls[grp]}" data-m="${i}"><rect x="${X-28}" y="${Y-28}" width="56" height="56" rx="7" transform="rotate(${rot} ${X} ${Y})"/>${gTag(X,Y,rot,gp)}${txt(X,Y+4,l)}</g>`;
+  const [kx,ky,,kh]=K[p],X2=KX(kx),Y2=KY(ky)-kh*S/2-4,Y1=Y+30,d=Math.max(60,(Y2-Y1)*.45);
+  arrows+=`<path id="a${i}" class="ar g-${grp}" d="M${X} ${Y1}C${X} ${Y1+d} ${X2} ${Y2-d} ${X2} ${Y2}" marker-end="url(#h-${grp})"/>`});
+const mk=g=>`<marker id="h-${g}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="h-${g}"/></marker>`;
+const defs=`<defs>${['m','e','b','tl','tr'].map(mk).join('')}</defs>`;
+const svg=document.getElementById('board');
+svg.innerHTML=defs+out+keysG+keysK+`<g id="arrows">${arrows}</g>`;
+const groupNote={m:'same spot',e:'outer column, KA2 stock legend differs',b:'bottom row',tl:'left thumb',tr:'right thumb'};
+const tb=document.getElementById('tb');
+const swc={e:'var(--ed)',b:'var(--br)',tl:'var(--lt)',tr:'var(--rt)'};
+tb.innerHTML=G.map((g,i)=>[g,i]).filter(([g])=>g[5]!='m'&&g[5]!='x').map(([g,i])=>`<tr data-m="${i}"><td data-l="Glove80 key"><span class="sw" style="background:${swc[g[5]]}"></span><b>G${g[7]}</b> ${esc(g[6])}</td><td data-l="Base binding">${esc(g[0].replace(' / ',' · '))}</td><td data-l="KA2 key"><b>K${g[4]}</b> <code>${esc(posName(g[4]))}</code></td><td data-l="KA2 stock">${esc(NM[g[4]])}</td></tr>`).join('');
+const read=document.getElementById('read');let pinned=null,cur=null;
+function show(i){
+  if(cur!==null)document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
+  cur=i;
+  if(i===null){svg.classList.remove('focus');read.textContent='Hover or tap a key to see where it goes.';return}
+  const g=G[i],a=document.getElementById('a'+i);
+  svg.classList.add('focus');a.classList.add('on');document.getElementById('arrows').appendChild(a);
+  document.querySelectorAll(`[data-m="${i}"]`).forEach(e=>e.classList.add('on'));
+  read.innerHTML=`<b>G${g[7]}</b> ${esc(g[6])}: <b>${esc(g[0].replace(' / ',' · '))}</b><span class="arrow">→</span><b>K${g[4]}</b> <code>${esc(posName(g[4]))}</code> (stock ${esc(NM[g[4]])}) <span style="color:var(--mute)">· ${esc(groupNote[g[5]])}</span>`;
+}
+const pick=e=>{const t=e.target.closest('[data-m]');return t?+t.dataset.m:null};
+[svg,tb].forEach(el=>{
+  el.addEventListener('pointerover',e=>{const i=pick(e);if(i!==null&&pinned===null)show(i)});
+  el.addEventListener('pointerleave',()=>{if(pinned===null)show(null)});
+  el.addEventListener('click',e=>{const i=pick(e);pinned=(i===null||i===pinned)?null:i;show(pinned)});
+});
+document.getElementById('all').addEventListener('change',e=>svg.classList.toggle('hideall',!e.target.checked));
+}
+</script>
+</body>
+</html>

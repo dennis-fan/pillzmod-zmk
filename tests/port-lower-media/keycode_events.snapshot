@@ -1,0 +1,8 @@
+layer_changed: layer 5 state 1 locked 0
+kp_pressed: usage_page 0x0C keycode 0x70 implicit_mods 0x00 explicit_mods 0x00
+kp_released: usage_page 0x0C keycode 0x70 implicit_mods 0x00 explicit_mods 0x00
+kp_pressed: usage_page 0x07 keycode 0x45 implicit_mods 0x00 explicit_mods 0x00
+kp_released: usage_page 0x07 keycode 0x45 implicit_mods 0x00 explicit_mods 0x00
+layer_changed: layer 5 state 0 locked 0
+kp_pressed: usage_page 0x07 keycode 0x3A implicit_mods 0x00 explicit_mods 0x00
+kp_released: usage_page 0x07 keycode 0x3A implicit_mods 0x00 explicit_mods 0x00

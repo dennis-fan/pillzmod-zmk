@@ -1,0 +1,11 @@
+/* Left big outer thumb (G69 -> K80): tap = Space, hold = Cursor layer.
+ * hold it, tap E (Cursor layer: Up arrow), release; then tap it -> Space. */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_LT_BIG_OUT, 250)
+    TAP(POS_E, 50)
+    RELEASE(POS_LT_BIG_OUT, 300)
+    TAP(POS_LT_BIG_OUT, 300)
+)

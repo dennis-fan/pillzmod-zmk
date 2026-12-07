@@ -1,0 +1,21 @@
+/* Ported Glove80 combos:
+ * F + J        -> Esc
+ * X + C        -> Cmd+C (copy)
+ * both upper outer thumbs (K74 + K77) -> Caps Lock */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_F, 10)
+    PRESS(POS_J, 10)
+    RELEASE(POS_F, 10)
+    RELEASE(POS_J, 300)
+    PRESS(POS_X, 10)
+    PRESS(POS_C, 10)
+    RELEASE(POS_X, 10)
+    RELEASE(POS_C, 300)
+    PRESS(POS_LT_TOP_OUT, 10)
+    PRESS(POS_RT_TOP_OUT, 10)
+    RELEASE(POS_LT_TOP_OUT, 10)
+    RELEASE(POS_RT_TOP_OUT, 300)
+)
