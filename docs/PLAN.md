@@ -1,5 +1,10 @@
 # Port plan
 
+> **Historical.** This is the plan for the original port to ZMK `main`. Since
+> 2026-12-07 the keymap is the owner's Glove80 layout, ported by
+> `scripts/port_glove80.py`; urob's timeless home-row mods (step 3) were
+> replaced by TailorKey's. Current state: `CLAUDE.md`; backlog: `docs/TODO.md`.
+
 > **Status (2026-12-04)**
 >
 > | Step | State |

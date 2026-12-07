@@ -19,8 +19,10 @@ What it adds over the stock firmware:
   hardware needed) that run the same way in GitHub Actions
 
 `port_glove80.py --check` fails if the keymap no longer matches the Glove80
-export, and `scripts/check_keymap.py` fails if the Kinesis-only keys drift
-from the stock layout without being listed as intentional.
+export, `scripts/check_keymap.py` fails if the Kinesis-only keys drift from
+the stock layout without being listed as intentional, and
+`scripts/check_essentials.py` fails unless the bootloader, Bluetooth
+profiles 1–4 and Bluetooth clear stay reachable from the keyboard itself.
 
 ## Using it
 
@@ -72,6 +74,14 @@ letters. The Kinesis Shift keys carry `=` and PgUp, as on the Glove80.
 To change the layout, edit it in the Glove80 Layout Editor, export the
 `.keymap`, and run `just port path/to/export.keymap`, then `just all`.
 Don't edit the GENERATED block of `config/pillzmod_pro.keymap` by hand.
+
+### Layers
+
+Open [`docs/layers.html`](docs/layers.html) in a browser for an interactive
+view of every layer on the real key shapes: tap legends, hold labels
+(modifier or layer), which keys reach each layer, and its combos. `just port`
+redraws it, `just layers` redraws it after a hand edit, and `just check`
+fails if it's out of date.
 
 ### Key positions
 
@@ -128,17 +138,27 @@ module/                  the pillzmod_pro shield, as a Zephyr module
 reference/dcpedit/       untouched original shield, the baseline for checks
 reference/glove80/       the Glove80 export the layers are ported from
 tests/                   ZMK behaviour tests (native_sim)
-scripts/                 build / test / check / flash / port_glove80 helpers
-docs/                    glove80-to-ka2.md/.html (key map), PLAN.md, TESTING.md
+scripts/                 build / test / check / flash / port_glove80 / draw_layers
+docs/                    layers.html (layer view), glove80-to-ka2.md/.html (key map),
+                         TODO.md (backlog), PLAN.md (original plan), TESTING.md
+CLAUDE.md                how the repo works, for AI agents (and humans)
 ```
 
 ## Notes and known limitations
 
-- **Key-press wake from soft-off isn't enabled.** The matrix columns are driven
-  through a 74HC595 shift register. ZMK's wake-from-matrix sets column GPIOs
-  active before power-off, and the 595 driver can't be reconfigured that
-  way. Use the reset button. For the same reason idle deep sleep
-  (`CONFIG_ZMK_SLEEP`) is left off.
+- **Key-press wake from soft-off and idle deep sleep (`CONFIG_ZMK_SLEEP`)
+  isn't enabled yet; wake with the reset button.** The matrix columns are
+  driven through a 74HC595 shift register. It holds its outputs as long as
+  it has power (output-enable tied to GND, clear tied to VCC), but it is
+  powered from the Nice!Nano's switched VCC (`EXT_POWER`, P0.13), which
+  ZMK turns off when it powers down. With no column driven, no key can wake
+  the board. On top of that, soft-off suspends the SPI bus to the 595 before
+  it arms its wake sources. Marking the matrix and `EXT_POWER` as
+  `wakeup-source` should allow any-key wake from idle sleep without
+  hardware changes. That's untested, and a failed wake can only be fixed
+  with the reset button. It's descoped: the estimated battery gain
+  (roughly 10% to 1.5x, limited by LiPo self-discharge) isn't worth that
+  risk.
 - ZMK prints `warning: Deprecated symbol KSCAN is enabled` on every build. That
   comes from upstream ZMK, not this shield.
 - The ported shield fixes a few things from the original: the `SYS_INIT`
