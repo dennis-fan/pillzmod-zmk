@@ -2,8 +2,8 @@
 """Check the KA2-only parts of config/pillzmod_pro.keymap against dcpedit's
 original Kinesis keymap.
 
-Most of the keymap is ported from a Glove80 layout by scripts/port_glove80.py
-(checked by `port_glove80.py --check`). What stays Kinesis is checked here,
+Most of the keymap started as a port of a Glove80 layout by
+scripts/port_glove80.py. What stays Kinesis is checked here,
 key by key, so an accidental edit fails CI while deliberate changes are
 listed in one place (INTENTIONAL):
   - the layer list: the ported Glove80 layers, then Keypad, then System
@@ -11,6 +11,8 @@ listed in one place (INTENTIONAL):
     function row (Esc, F1-F12, PrtSc, ScrLk, Pause, Keypad, Program) and the
     three pedals
   - the Keypad and System layers
+
+Every layer must also have exactly 89 bindings (one per KA2 position).
 """
 
 import sys
@@ -50,12 +52,15 @@ errors = []
 if list(new) != ported + HAND:
     errors.append(f"layer list: expected {ported + HAND}, found {list(new)}")
 
+for layer, binds in new.items():  # hand edits: a missing binding would shift every key after it
+    if len(binds) != 89:
+        errors.append(f"{layer}: {len(binds)} bindings, expected 89")
+
 checked = {BASE: sorted(KA2_ONLY_BASE), **{layer: range(len(orig[layer])) for layer in HAND}}
 seen = set()
 for layer, positions in checked.items():
     binds = new.get(layer, [])
     if len(binds) != 89:
-        errors.append(f"{layer}: {len(binds)} bindings, expected 89")
         continue
     for i in positions:
         before, now = orig[layer][i], binds[i]

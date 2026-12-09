@@ -43,6 +43,15 @@ Everything runs in the `zmkfirmware/zmk-build-arm:4.1` container through
 
 ## How the keymap is built
 
+> **Trial on branch `ka2-keymap`:** `config/pillzmod_pro.keymap` is the
+> source and is edited by hand, GENERATED block included, so the keymap can
+> be tuned to how the KA2 feels. `port_glove80.py --check` is off in
+> `just check` and CI. `just port` still works, but it overwrites KA2 edits
+> in the block. `check_keymap.py` also requires 89 bindings on every layer.
+> If the trial is dropped, the fallback is to keep the port and apply
+> KA2 changes as overrides on top (not built yet). The description below is
+> the port flow on `main`.
+
 `config/pillzmod_pro.keymap` has two parts:
 
 1. **GENERATED block**: everything between `/* BEGIN GENERATED` and

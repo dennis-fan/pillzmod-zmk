@@ -1,13 +1,14 @@
 /*
  * Pillz Mod Pro (Kinesis Advantage2) keymap.
  *
- * The layers, behaviours and combos in the GENERATED block below are ported
- * from a Glove80 layout (TailorKey, macOS) by scripts/port_glove80.py, using
- * the key map in docs/glove80-to-ka2.md. To update them, export the layout
- * again from the Glove80 Layout Editor and run `just port <export>`; don't edit
- * the block by hand.
+ * TRIAL (branch ka2-keymap): this file is the source of the KA2 keymap and
+ * is edited by hand, including the block marked GENERATED below. That block
+ * started as a port of the Glove80 layout (TailorKey, macOS) by
+ * scripts/port_glove80.py, using the key map in docs/glove80-to-ka2.md.
+ * The drift check is off, so hand edits are allowed. `just port` still works,
+ * but it overwrites the block and with it any KA2 edits made there.
  *
- * Everything outside the block is KA2-only and hand-written:
+ * Outside the block, KA2-only from the start:
  *   - Keypad layer (Keypad key) and System layer (hold Program)
  *   - Program + T / Program + H: switch to the Typing layer (no home-row
  *     mods) and back to the HRM base layer

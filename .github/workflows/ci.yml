@@ -35,10 +35,9 @@ jobs:
       - name: Fetch ZMK + Zephyr
         run: just init
 
-      - name: Static checks (positions, Glove80 port, layer page, shield, keymap, recovery keys)
+      - name: Static checks (positions, layer page, shield, keymap, recovery keys)
         run: |
           python3 scripts/check_positions.py
-          python3 scripts/port_glove80.py --check
           python3 scripts/draw_layers.py --check
           python3 scripts/check_shield.py
           python3 scripts/check_keymap.py
