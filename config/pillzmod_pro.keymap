@@ -13,8 +13,11 @@
  *   - Program + T / Program + H: switch to the Typing layer (no home-row
  *     mods) and back to the HRM base layer
  *   - soft-off on Program + F12 (hold 1 s); wake with the reset button
- *   - Program + F10 clears all Bluetooth pairings (F9 clears only the
- *     current profile)
+ *   - Program + F10 is bound to clear all Bluetooth pairings (F9 clears only
+ *     the current profile). It can't be pressed: F1, F4, F7, F10 and PrtSc
+ *     share matrix row 13 with Program and get masked while it's held, so
+ *     Program + F1 / F4 / F10 don't work either. See README, "Notes and
+ *     known limitations".
  *
  * The behaviour is pinned by the tests in tests/, and scripts/check_keymap.py
  * checks the hand-written layers against the stock Kinesis layout.

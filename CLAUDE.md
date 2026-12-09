@@ -170,7 +170,11 @@ To eyeball it without a browser tool:
   case and hard to reach. **Avoid `settings_reset`**: it has no keymap, so
   leaving it needs the reset button. To clear ZMK Studio keymap edits, use
   Program + Esc → Studio → *Restore Stock Settings* instead.
-- Flashing normal firmware keeps the Bluetooth pairing, so there's no need to re-pair.
+- Flashing normal firmware keeps the Bluetooth pairing, so there's usually no
+  need to re-pair. **Exception:** if the flash changes the HID descriptor
+  (e.g. adding KeyPeek's Raw HID), macOS keeps the old one cached; forget the
+  device on the Mac, Program + F9 on that profile, and pair again. KeyPeek
+  says "re-pair the keyboard to refresh the HID descriptor" when this happens.
 
 ## Hardware facts and gotchas
 
@@ -199,6 +203,16 @@ To eyeball it without a browser tool:
     keeps Studio, so try edits in Studio without saving and put the keepers
     in the repo. If a flashed change doesn't show up, use *Restore Stock
     Settings*.
+- **Program + any other row-13 key is masked:** F1, F4, F7, F10, PrtSc share
+  matrix row 13 with Program. The function-row switches evidently have no diodes, and
+  the 74HC595 never lets a column float, so while Program is held those keys
+  never reach the firmware. Program + F1 (profile 1), F4 (profile 4) and F10
+  (clear all) don't work, even though `check_essentials.py` passes. It's
+  confirmed by a USB debug log, and the firmware can't fix it. Don't put new
+  System-layer bindings on row 13. Options are in `docs/TODO.md`. To debug a
+  key at the matrix level, build with `-S zmk-usb-logging
+  -DCONFIG_ZMK_LOG_LEVEL_DBG=y` (drop the Studio snippet; both use USB serial)
+  and read `/dev/cu.usbmodem*`.
 - `scripts/flash.sh` copies with `cp -X` and treats the drive ejecting as
   success.
 

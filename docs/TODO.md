@@ -61,6 +61,30 @@ that still need a manual touch when an export changes shape:
 - [ ] Self-test for `check_essentials.py`: a test that breaks a copy of the
       keymap and expects the check to fail. Today this was verified by hand.
 
+## Program + row-13 keys are masked (owner to decide)
+
+Program + F1, F4 and F10 can't work: they're masked by Program on matrix row 13
+(README, "Notes and known limitations"). So Bluetooth profiles 1 and 4 and
+"clear all" have no working key. Profiles 2 and 3 and Program + F9 do work.
+Options, cheapest first:
+
+- [ ] **Tap Program instead of holding it** (firmware only): a hold-tap with
+      `&mo System` for hold and `&sl System` for tap. Tap Program, release, then
+      tap F1/F4/F10. Keeps today's key positions.
+- [ ] **Move the bindings off row 13**, e.g. profiles to Program + 1–4 and
+      clear all to Program + F11. Update README and `check_essentials.py`
+      expectations.
+- [ ] **Per-key diodes** on the KA2 function-row switches (they are discrete
+      switches): 1N4148 in series with Program, F1, F4, F7, F10 and PrtSc,
+      anode on the column side. Both keys of a combo need one. Do it on all
+      three boards. Judged too much work for now (2026-12-09).
+- [ ] **Column diodes on the Pillz board**: cut the 7 traces from U2
+      (74HC595) to `COL_0`–`COL_6` and bridge each with a Schottky diode
+      (anode on the 595 side). Fixes masking on every row. Maybe add
+      `CONFIG_ZMK_KSCAN_MATRIX_WAIT_BETWEEN_OUTPUTS`.
+- [ ] `check_essentials.py` should treat a binding on Program's matrix row
+      as unreachable via Program, so this can't pass silently again.
+
 ## Layout (owner to decide)
 
 - [ ] Bindings dropped with unported Glove80 keys: Symbol `..` (G64), Cursor
@@ -108,7 +132,8 @@ that still need a manual touch when an export changes shape:
 
 Out of scope:
 - anything that needs soldering (the piezo and keypad LED have no Nice!Nano pin)
-- foot pedals (none fitted; they keep the stock placeholders)
+- foot pedals (none fitted; they keep the stock placeholders). Option: bind
+  them `&none` so a pedal plugged in by mistake can't type `A`/`B`/`C`
 - key wake from sleep / idle deep sleep. A firmware-only route probably
   exists (README → Notes), but the estimated battery gain didn't justify the
   risk of a board that only the reset button can wake (2026-12-07).
