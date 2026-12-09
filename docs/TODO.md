@@ -13,6 +13,12 @@ Split by what each item needs:
 
 # Software
 
+## Trial: KA2 keymap as its own source (branch `ka2-keymap`)
+
+- [ ] Tune the KA2 keymap by hand for a while. Then either merge the trial
+      (and retire or archive the drift check for good), or go back to the
+      port and build a KA2 overrides file the script applies after each port.
+
 ## In flight
 
 - [ ] Merge PR #2 (README troubleshooting: Karabiner key repeats, piezo,

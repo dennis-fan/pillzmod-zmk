@@ -37,14 +37,14 @@ test-accept filter="":
 # Static checks: key positions, matrix vs original, keymap vs original, devicetree of last build
 check:
     python3 scripts/check_positions.py
-    python3 scripts/port_glove80.py --check
     python3 scripts/draw_layers.py --check
     python3 scripts/check_shield.py
     python3 scripts/check_keymap.py
     python3 scripts/check_essentials.py
     python3 scripts/check_devicetree.py
 
-# Port a Glove80 Layout Editor export into the keymap (no export: regenerate from reference/glove80/)
+# Port a Glove80 Layout Editor export into the keymap (no export: regenerate from reference/glove80/).
+# Trial (ka2-keymap): the keymap is edited by hand, and this overwrites KA2 edits in the GENERATED block.
 port export="":
     python3 scripts/port_glove80.py {{ export }}
     python3 scripts/draw_layers.py
