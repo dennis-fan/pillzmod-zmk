@@ -9,7 +9,8 @@
  * but it overwrites the block and with it any KA2 edits made there.
  *
  * Outside the block, KA2-only from the start:
- *   - Keypad layer (Keypad key) and System layer (hold Program)
+ *   - Keypad layer (Keypad key), System layer (hold Program) and
+ *     Nav layer (hold Enter, right big outer thumb)
  *   - Program + T / Program + H: switch to the Typing layer (no home-row
  *     mods) and back to the HRM base layer
  *   - soft-off on Program + F12 (hold 1 s); wake with the reset button
@@ -84,6 +85,7 @@
 #define LAYER_Mouse 6
 #define LAYER_Keypad 7
 #define LAYER_System 8
+#define LAYER_Nav 9
 
 / {
     behaviors {
@@ -460,7 +462,7 @@
     &kp LEFT  &kp RIGHT  &press_two N1 RET  &mod_tab_chord_v2_TKZ LGUI LAYER_Cursor     &kp UP  &kp DOWN  &kp LBKT  &kp RBKT
     &mod_tab_chord_v2_TKZ LGUI LAYER_Cursor  &lower     &kp LCTRL  &CAPSWord_v1_TKZ RSHFT 0
     &mod_grave LGUI     &kp RGUI
-    &space_v3_TKZ LAYER_Cursor SPACE  &space_v3_TKZ LAYER_Symbol BSPC  &kp LGUI     &kp RALT  &thumb_v2_TKZ LAYER_Mouse DEL  &space_v3_TKZ LAYER_Symbol RET
+    &space_v3_TKZ LAYER_Cursor SPACE  &space_v3_TKZ LAYER_Symbol BSPC  &kp LGUI     &kp RALT  &thumb_v2_TKZ LAYER_Mouse DEL  &space_v3_TKZ LAYER_Nav RET
     &kp A  &kp B  &kp C
             >;
         };
@@ -610,6 +612,25 @@
                                                   &trans  &trans                                        &trans  &trans
                                                           &trans                                        &trans
                                       &bl BL_TOG  &trans  &trans                                        &trans  &trans  &trans
+    &trans  &trans  &trans
+            >;
+        };
+
+        // Hold Enter (right big outer thumb, K85) to reach this layer.
+        // Cmd+1..9 on a numpad grid (switch tabs), Ctrl+Left/Right on the
+        // Up/Down positions (switch desktops).
+        nav_layer {
+            display-name = "Nav";
+            bindings = <
+    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans                          &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans                                                                   &trans  &trans      &trans      &trans      &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans                                                                   &trans  &kp LG(N7)  &kp LG(N8)  &kp LG(N9)  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans                                                                   &trans  &kp LG(N4)  &kp LG(N5)  &kp LG(N6)  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans                                                                   &trans  &kp LG(N1)  &kp LG(N2)  &kp LG(N3)  &trans  &trans
+            &trans  &trans  &trans  &trans                                                                                   &kp LC(LEFT)  &kp LC(RIGHT)  &trans  &trans
+                                                  &trans  &trans                                        &trans  &trans
+                                                          &trans                                        &trans
+                                          &trans  &trans  &trans                                        &trans  &trans  &trans
     &trans  &trans  &trans
             >;
         };

@@ -74,13 +74,16 @@ is in the diff (`git diff --stat HEAD@{1} -- config/west.yml`).
    the ported layers. **Never edit it by hand**: change the export or the
    script, then `just port`. `port_glove80.py --check` fails if it drifts.
 2. **Hand-written KA2-only parts**: the Keypad layer (`device_layer`), the
-   System layer (`system_layer`, hold Program), soft-off.
+   System layer (`system_layer`, hold Program), the Nav layer (`nav_layer`,
+   hold Enter), soft-off.
    `scripts/check_keymap.py` checks these, plus the base layer's function
    row and pedals, against dcpedit's stock keymap; every deliberate
    difference is listed in its `INTENTIONAL` dict.
 
 Layer order: the ported Glove80 layers (0 HRM_macOS … 6 Mouse), then
-7 Keypad, 8 System.
+7 Keypad, 8 System, 9 Nav (hold Enter: ⌘1–9 on U I O / J K L / M , . and
+⌃← / ⌃→ on the Up / Down positions). Nav is a KA2 addition with no stock or
+Glove80 counterpart; `check_keymap.py` lists it in `NEW`.
 
 ### The key map (Glove80 G0–G79 → KA2 K0–K88)
 

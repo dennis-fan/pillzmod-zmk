@@ -49,6 +49,9 @@ mapping drawn as arrows.
   **Program + H** back to the HRM base layer. Bluetooth, bootloader and
   soft-off stay on the KA2 System layer.
 - **Keypad layer:** kept, alongside the Lower layer's numpad.
+- **Enter's hold (K85):** Nav layer instead of Symbol (2026-12-09).
+  Nav is hand-written: Cmd+1–9 on U I O / J K L / M , . and Ctrl+← / Ctrl+→
+  on the Up / Down positions. Symbol is still on the Backspace hold (K81).
 - **Dropped with the unported keys:** Symbol's `..` (G64), Cursor's
   Cmd+K (G79), Mouse's App key (G79), Gaming's function row, and the F11 /
   F12 combos. `scripts/port_glove80.py` lists everything it drops at the top
