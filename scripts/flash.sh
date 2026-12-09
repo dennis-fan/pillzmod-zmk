@@ -1,7 +1,7 @@
 #!/bin/sh
 # Copy a .uf2 onto the Nice!Nano's bootloader drive (macOS / Linux).
 #
-# Put the board in bootloader mode first: Program + '-' (minus) on the
+# Put the board in bootloader mode first: Program + Esc on the
 # keyboard, or double-tap the reset button. Waits up to 3 minutes for the drive.
 set -eu
 
@@ -15,7 +15,7 @@ find_drive() {
     return 1
 }
 
-echo "Waiting for NICENANO drive (Program + '-' or double-tap reset)..."
+echo "Waiting for NICENANO drive (Program + Esc, or Program + '-' on older firmware, or double-tap reset)..."
 i=0
 until drive=$(find_drive); do
     i=$((i + 1))

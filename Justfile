@@ -57,7 +57,7 @@ layers:
 # Everything CI runs
 all: build test check
 
-# Copy a board's firmware to its Nice!Nano: just flash lf|sea|reg (Program + '-' or double-tap reset first)
+# Copy a board's firmware to its Nice!Nano: just flash lf|sea|reg (Program + Esc or double-tap reset first)
 flash board:
     scripts/flash.sh firmware/pillzmod_pro-nice_nano-studio-{{ board }}.uf2
 
