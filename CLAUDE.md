@@ -147,9 +147,9 @@ To eyeball it without a browser tool:
   `&bt BT_CLR` / `BT_CLR_ALL`. It follows the layer graph (hold/toggle/switch
   keys, including custom hold-taps and tap-dances), and a binding on the same
   key you hold to reach its layer doesn't count. Combos count if they're active
-  on the base layer; Studio doesn't count. Today: Program + Esc bootloader
-  (System layer); `-` + 1–4 profiles, `-` + 6 clear, `-` + 7 clear all, and
-  `-` + `` ` `` Studio unlock (combos). Never remove or bury these: the
+  on the base layer; Studio doesn't count. Today they're all on the System
+  layer (hold Program): `-` bootloader, 1–4 profiles, 6 clear, 7 clear all
+  (and Esc unlocks Studio). Never remove or bury these: the
   reset button is hard to reach, so a keymap without them can only be
   recovered by opening the case.
 - `check_builds.py`: the LF/SEA/REG builds in `build.yaml` are identical
@@ -167,15 +167,14 @@ To eyeball it without a browser tool:
 ## Flashing (owner's preferences)
 
 - Flash **LF first**, use it, then SEA and REG.
-- Enter the bootloader with **Program + Esc** (it was Program + `-`
-  before 2026-12-09; boards on older firmware still use that). The reset button is inside the
+- Enter the bootloader with **Program + `-`**. The reset button is inside the
   case and hard to reach. **Avoid `settings_reset`**: it has no keymap, so
   leaving it needs the reset button. To clear ZMK Studio keymap edits, use
-  `-` + `` ` `` (Studio unlock) → Studio → *Restore Stock Settings* instead.
+  Program + Esc → Studio → *Restore Stock Settings* instead.
 - Flashing normal firmware keeps the Bluetooth pairing, so there's usually no
   need to re-pair. **Exception:** if the flash changes the HID descriptor
   (e.g. adding KeyPeek's Raw HID), macOS keeps the old one cached; forget the
-  device on the Mac, `-` + 6 on that profile, and pair again. KeyPeek
+  device on the Mac, Program + 6 on that profile, and pair again. KeyPeek
   says "re-pair the keyboard to refresh the HID descriptor" when this happens.
 
 ## Hardware facts and gotchas
@@ -208,8 +207,8 @@ To eyeball it without a browser tool:
 - **Program + any other row-13 key is masked:** F1, F4, F7, F10, PrtSc share
   matrix row 13 with Program. The function-row switches evidently have no diodes, and
   the 74HC595 never lets a column float, so while Program is held those keys
-  never reach the firmware. That's why Bluetooth and Studio unlock moved
-  from Program + Esc/F1–F4/F9/F10 to `-` combos. It's confirmed by a USB
+  never reach the firmware. That's why Bluetooth moved from Program +
+  F1–F4/F9/F10 to Program + 1–4/6/7. It's confirmed by a USB
   debug log, and the firmware can't fix it. Don't put System-layer bindings
   on row 13 (`check_essentials.py` can't tell yet). Hardware options are in
   `docs/TODO.md`. To debug a

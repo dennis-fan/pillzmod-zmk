@@ -1,0 +1,13 @@
+/* Bluetooth lives on Program + number row (1-4 profiles, 6 clear, 7 clear
+ * all). Hold Program and tap 1 and 7: the System layer (8) must resolve them
+ * to the `bluetooth` behaviour. Test builds have no BLE, so ZMK then falls
+ * through to the base layer; only the layer-8 binding is checked here. */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_PROG, 50)
+    TAP(POS_N1, 50)
+    TAP(POS_N7, 50)
+    RELEASE(POS_PROG, 50)
+)

@@ -1,3 +1,0 @@
-s/.*hid_listener_keycode_\(pressed\|released\)/kp_\1/p
-s/.*\(combo matches after filter .*\)/\1/p
-s/.*\(combo: capturing position event .*\)/\1/p

@@ -13,12 +13,10 @@
  *   - Program + T / Program + H: switch to the Typing layer (no home-row
  *     mods) and back to the HRM base layer
  *   - soft-off on Program + F12 (hold 1 s); wake with the reset button
- *   - bootloader on Program + Esc (stock: Program + `-`)
- *   - Bluetooth and Studio unlock are combos on `-` (top-right corner):
- *     `-` + 1-4 profiles, `-` + 6 clear current, `-` + 7 clear all,
- *     `-` + ` Studio unlock (combos block). They used to be Program + Esc /
- *     F1-F4 / F9 / F10, but F1, F4 and F10 share matrix row 13 with Program
- *     and are masked while it's held (README, "Notes and known limitations").
+ *   - Bluetooth on Program + number row: 1-4 profiles, 6 clears the current
+ *     profile, 7 clears all. Stock had them on Program + F1-F4 / F9, but F1,
+ *     F4 (and F10) share matrix row 13 with Program and are masked while it's
+ *     held (README, "Notes and known limitations").
  *
  * The behaviour is pinned by the tests in tests/, and scripts/check_keymap.py
  * checks the hand-written layers against the stock Kinesis layout.
@@ -446,61 +444,6 @@
             layers = <LAYER_Cursor>;
         };
 
-        // KA2 recovery combos (hand-written): Bluetooth and Studio unlock on
-        // `-` (top-right corner) + another number-row key, on every layer.
-        // They replace Program + Esc/F1-F4/F9/F10: F1, F4 and F10 share
-        // matrix row 13 with Program and are masked while it's held (README).
-        // require-prior-idle-ms keeps fast typing ("-1", "-6") from firing them.
-
-        combo_ka2_bt_profile_1 {
-            timeout-ms = <50>;
-            require-prior-idle-ms = <200>;
-            key-positions = <POS_N1 POS_MINS>;
-            bindings = <&bt BT_SEL 0>;
-        };
-
-        combo_ka2_bt_profile_2 {
-            timeout-ms = <50>;
-            require-prior-idle-ms = <200>;
-            key-positions = <POS_N2 POS_MINS>;
-            bindings = <&bt BT_SEL 1>;
-        };
-
-        combo_ka2_bt_profile_3 {
-            timeout-ms = <50>;
-            require-prior-idle-ms = <200>;
-            key-positions = <POS_N3 POS_MINS>;
-            bindings = <&bt BT_SEL 2>;
-        };
-
-        combo_ka2_bt_profile_4 {
-            timeout-ms = <50>;
-            require-prior-idle-ms = <200>;
-            key-positions = <POS_N4 POS_MINS>;
-            bindings = <&bt BT_SEL 3>;
-        };
-
-        combo_ka2_bt_clear {
-            timeout-ms = <50>;
-            require-prior-idle-ms = <200>;
-            key-positions = <POS_N6 POS_MINS>;
-            bindings = <&bt BT_CLR>;
-        };
-
-        combo_ka2_bt_clear_all {
-            timeout-ms = <50>;
-            require-prior-idle-ms = <200>;
-            key-positions = <POS_N7 POS_MINS>;
-            bindings = <&bt BT_CLR_ALL>;
-        };
-
-        combo_ka2_studio_unlock {
-            timeout-ms = <50>;
-            require-prior-idle-ms = <200>;
-            key-positions = <POS_EQL POS_MINS>;
-            bindings = <&studio_unlock>;
-        };
-
     };
 
     keymap {
@@ -658,8 +601,8 @@
         system_layer {
             display-name = "System";
             bindings = <
-    &bootloader  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans       &trans  &trans  &trans  &soft_off  &trans  &trans  &trans  &trans  &trans
-    &trans  &trans  &trans  &trans  &trans  &trans                                                                   &trans  &trans  &trans  &trans  &trans  &trans
+    &studio_unlock  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans       &trans  &trans  &trans  &soft_off  &trans  &trans  &trans  &trans  &trans
+    &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &trans                                                   &bt BT_CLR  &bt BT_CLR_ALL  &trans  &trans  &trans  &bootloader
     &trans  &trans  &trans  &trans  &trans  &to LAYER_Typing                                                         &trans  &trans  &trans  &trans  &trans  &trans
     &trans  &trans  &trans  &trans  &trans  &trans                                                                   &to LAYER_HRM_macOS  &trans  &trans  &trans  &trans  &trans
     &trans  &trans  &trans  &trans  &trans  &trans                                                                   &trans  &trans  &trans  &trans  &trans  &trans

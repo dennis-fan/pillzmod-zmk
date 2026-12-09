@@ -30,7 +30,7 @@ profiles 1–4 and Bluetooth clear stay reachable from the keyboard itself.
 
 1. Download `firmware.zip` from the latest successful
    [Actions run](../../actions) (or build locally, below).
-2. Put the keyboard in bootloader mode: **Program + Esc**, or double-tap the
+2. Put the keyboard in bootloader mode: **Program + `-`**, or double-tap the
    reset button. A `NICENANO` drive appears.
 3. Copy the `.uf2` for that board onto it. It ejects and reboots:
 
@@ -59,16 +59,12 @@ re-pair the keyboard on your computer.
 | Function row | Esc, F1–F12, PrtSc, ScrLk, Pause (stock) |
 | Keypad | Toggle numpad layer |
 | Program + T / Program + H | Typing layer (no home-row mods) / back to the HRM layer |
-| `-` + `` ` `` (both top corners) | Unlock ZMK Studio |
-| `-` + 1–4 | Bluetooth profile 1–4 |
-| `-` + 6 | Clear the current Bluetooth profile's pairing |
-| `-` + 7 | Clear all Bluetooth pairings |
+| Program + Esc | Unlock ZMK Studio |
+| Program + 1–4 | Bluetooth profile 1–4 |
+| Program + 6 | Clear the current Bluetooth profile's pairing |
+| Program + 7 | Clear all Bluetooth pairings |
 | Program + F12 (hold 1 s) | Soft-off. **Press reset to turn back on** |
-| Program + Esc | Bootloader (for flashing) |
-
-The `-` combos (press both keys together; `-` is the top-right corner key)
-work on every layer. They only fire after a short pause in typing, so typing
-`-1` or `-6` quickly still types normally.
+| Program + `-` | Bootloader (for flashing) |
 | Pedals 1–3 | `A` `B` `C` (placeholders, same as stock) |
 
 While the keyboard is plugged into a computer by USB, it always types over
@@ -107,7 +103,7 @@ physical layout).
 ### Remap with a GUI
 
 Install the [ZMK Studio](https://zmk.studio/download) desktop app. It works
-offline and over Bluetooth. Press **`-` + `` ` ``** (both top corners) to unlock. The home-row
+offline and over Bluetooth. Press **Program + Esc** to unlock. The home-row
 mods show up under their TailorKey names (`HRM_left_index_v1_TKZ`, ...).
 Studio edits sit on top of the ported layout; the next `just port` and
 flash doesn't include them, so put lasting changes in the Glove80 layout.
@@ -191,7 +187,7 @@ CLAUDE.md                how the repo works, for AI agents (and humans)
   its own Program + F1/F4/F10 shortcuts work. The firmware can't fix this
   (the 595's output-enable switches all 8 outputs at once). This came with
   dcpedit's stock keymap, which also puts profiles on Program + F1–F4. Fixed
-  in the keymap by moving Bluetooth and Studio unlock to `-` combos (Keys,
+  in the keymap by moving Bluetooth to Program + the number row (Keys,
   above). Hardware options are in `docs/TODO.md`.
 - **KeyPeek works on all three boards.** They all carry KeyPeek's Raw HID
   adapter. After flashing a build that adds or changes it, re-pair once (see
@@ -244,7 +240,7 @@ macOS reads a Bluetooth keyboard's HID descriptor once, when pairing, and
 keeps it. A flash that changes the descriptor (like adding KeyPeek's Raw HID)
 keeps the pairing, so the Mac still has the old descriptor. Fix: on the Mac,
 **Forget This Device**. On the keyboard, select that Mac's profile and press
-`-` + 6, then pair again. Over USB, KeyPeek works right away, because USB
+Program + 6, then pair again. Over USB, KeyPeek works right away, because USB
 reads the descriptor on every connect.
 
 ### A board shows its old name in Bluetooth settings

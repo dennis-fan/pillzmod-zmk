@@ -56,7 +56,7 @@ that still need a manual touch when an export changes shape:
 ## Checks
 
 - [ ] Consider adding to `check_essentials.py`: soft-off (Program + F12),
-      Studio unlock (`-` + `` ` ``, needed for *Restore Stock Settings*),
+      Studio unlock (Program + Esc, needed for *Restore Stock Settings*),
       Bluetooth profile 5 (ZMK has 5; only 1–4 have keys today).
 - [ ] Self-test for `check_essentials.py`: a test that breaks a copy of the
       keymap and expects the check to fail. Today this was verified by hand.
@@ -66,8 +66,8 @@ that still need a manual touch when an export changes shape:
 Program + F1, F4, F7, F10 and PrtSc can't work: those keys are masked by
 Program on matrix row 13 (README, "Notes and known limitations").
 
-- [x] Moved Bluetooth and Studio unlock off the System layer to `-` combos
-      (`-` + 1–4 / 6 / 7 / `` ` ``), 2026-12-09.
+- [x] Moved Bluetooth to Program + number row (1–4 profiles, 6 clear,
+      7 clear all), 2026-12-09. A `-` combo version was tried and dropped.
 - [ ] Hardware fixes, if Program + those keys are ever wanted:
   - **Per-key diodes** on the KA2 function-row switches (they are discrete
     switches): 1N4148 in series with Program, F1, F4, F7, F10 and PrtSc,
@@ -123,7 +123,7 @@ Program on matrix row 13 (README, "Notes and known limitations").
       (`just flash reg`). They still run the pre-port firmware.
 - [ ] Hardware checklist for the port in `docs/TESTING.md`: HRM feel at
       TailorKey timings, every layer's keys, combos, mouse keys over BLE,
-      Studio, and the recovery keys (Program + Esc; `-` + 1–4, 6, 7, `` ` ``).
+      Studio, and the recovery keys (Program + `-`, 1–4, 6, 7).
 
 Out of scope:
 - anything that needs soldering (the piezo and keypad LED have no Nice!Nano pin)

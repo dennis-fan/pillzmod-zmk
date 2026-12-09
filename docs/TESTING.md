@@ -50,7 +50,7 @@ Fill in the date/firmware commit as you go. Use a key tester such as
 - [ ] Program + F10 clears all profiles (every host must re-pair)
 - [ ] Plugged into a computer, typing goes over USB; unplugged, it goes to
       the active BT profile
-- [ ] Program + Esc enters the bootloader (NICENANO drive appears)
+- [ ] Program + `-` enters the bootloader (NICENANO drive appears)
 - [ ] Battery % shows in the macOS Bluetooth menu and rises while charging
 
 ### Home-row mods (Step 3)

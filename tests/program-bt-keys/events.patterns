@@ -1,0 +1,2 @@
+s/.*\(layer_id: 8 position: [0-9]*, binding name: .*\)/\1/p
+s/.*\(layer_changed: .*\)/\1/p
