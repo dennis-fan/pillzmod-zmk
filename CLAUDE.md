@@ -41,6 +41,19 @@ Everything runs in the `zmkfirmware/zmk-build-arm:4.1` container through
 | `just layers` | Redraw `docs/layers.html` from the keymap |
 | `just flash lf\|sea\|reg` | Wait for the `NICENANO` drive and copy that board's firmware |
 
+### Known failures and their fixes
+
+These have all happened. Apply the fix directly; don't investigate first.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `failed to connect to the docker API at unix:///…/.colima/default/docker.sock` | Colima isn't running (e.g. after a reboot) | `colima start`, then rerun |
+| `just build`: `CMake Error at /workspace/zephyr/cmake/modules/shields.cmake:134` (shield e.g. `raw_hid_adapter` not found), and `just test` reports `0/N test cases passed` | `config/west.yml` changed (usually after a `git pull`) but the local workspace still has the old modules | `just update`, then rerun build and test |
+| `just check`: `draw_layers: docs/layers.html is out of date` | The keymap changed but the layer page wasn't redrawn | `just layers`, and commit `docs/layers.html` along with the keymap |
+
+After any `git pull`, run `just update` before building if `config/west.yml`
+is in the diff (`git diff --stat HEAD@{1} -- config/west.yml`).
+
 ## How the keymap is built
 
 > **Trial on branch `ka2-keymap`:** `config/pillzmod_pro.keymap` is the
@@ -131,13 +144,17 @@ To eyeball it without a browser tool:
 - `check_keymap.py`: KA2-only keys vs stock (see above).
 - `check_essentials.py`: **recovery keys must always be reachable** from
   the base layer: `&bootloader`, `&bt BT_SEL 0`–`3` (profiles 1–4) and
-  `&bt BT_CLR`. It follows the layer graph (hold/toggle/switch keys,
-  including custom hold-taps and tap-dances), and a binding on the same key
-  you hold to reach its layer doesn't count. Combos and Studio don't count.
-  Today they're all on the System layer (hold Program): Program + `-`
-  bootloader, F1–F4 profiles, F9 clear. Never remove or bury these: the
+  `&bt BT_CLR` / `BT_CLR_ALL`. It follows the layer graph (hold/toggle/switch
+  keys, including custom hold-taps and tap-dances), and a binding on the same
+  key you hold to reach its layer doesn't count. Combos count if they're active
+  on the base layer; Studio doesn't count. Today they're all on the System
+  layer (hold Program): `-` bootloader, 1–4 profiles, 6 clear, 7 clear all
+  (and Esc unlocks Studio). Never remove or bury these: the
   reset button is hard to reach, so a keymap without them can only be
   recovered by opening the case.
+- `check_builds.py`: the LF/SEA/REG builds in `build.yaml` are identical
+  except the keyboard name (all carry KeyPeek's Raw HID), so features never
+  drift between boards.
 - `check_devicetree.py`: generated devicetree of the last build (run after
   `just build`); keyboard name ≤ 16 chars.
 - `tests/<case>/`: `native_sim.keymap` includes the real keymap and presses
@@ -154,7 +171,11 @@ To eyeball it without a browser tool:
   case and hard to reach. **Avoid `settings_reset`**: it has no keymap, so
   leaving it needs the reset button. To clear ZMK Studio keymap edits, use
   Program + Esc → Studio → *Restore Stock Settings* instead.
-- Flashing normal firmware keeps the Bluetooth pairing, so there's no need to re-pair.
+- Flashing normal firmware keeps the Bluetooth pairing, so there's usually no
+  need to re-pair. **Exception:** if the flash changes the HID descriptor
+  (e.g. adding KeyPeek's Raw HID), macOS keeps the old one cached; forget the
+  device on the Mac, Program + 6 on that profile, and pair again. KeyPeek
+  says "re-pair the keyboard to refresh the HID descriptor" when this happens.
 
 ## Hardware facts and gotchas
 
@@ -183,6 +204,17 @@ To eyeball it without a browser tool:
     keeps Studio, so try edits in Studio without saving and put the keepers
     in the repo. If a flashed change doesn't show up, use *Restore Stock
     Settings*.
+- **Program + any other row-13 key is masked:** F1, F4, F7, F10, PrtSc share
+  matrix row 13 with Program. The function-row switches evidently have no diodes, and
+  the 74HC595 never lets a column float, so while Program is held those keys
+  never reach the firmware. That's why Bluetooth moved from Program +
+  F1–F4/F9/F10 to Program + 1–4/6/7. It's confirmed by a USB
+  debug log, and the firmware can't fix it. Don't put System-layer bindings
+  on row 13 (`check_essentials.py` can't tell yet). Hardware options are in
+  `docs/TODO.md`. To debug a
+  key at the matrix level, build with `-S zmk-usb-logging
+  -DCONFIG_ZMK_LOG_LEVEL_DBG=y` (drop the Studio snippet; both use USB serial)
+  and read `/dev/cu.usbmodem*`.
 - `scripts/flash.sh` copies with `cp -X` and treats the drive ejecting as
   success.
 

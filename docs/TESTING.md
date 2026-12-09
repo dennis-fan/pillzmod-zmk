@@ -34,7 +34,7 @@ Fill in the date/firmware commit as you go. Use a key tester such as
 ### Before porting: record what the old firmware does (Step 0)
 
 - [ ] With `pro_zmk_studio.uf2` (dcpedit), every key and pedal output noted
-- [ ] Program-layer shortcuts noted (Esc, F1–F4, F9, `-`)
+- [ ] Program-layer shortcuts noted (Esc, F1–F4, F9, F10, `-`)
 - [ ] Caps / Num / Scroll LEDs behaviour noted
 - [ ] Bluetooth: pair, switch profiles 1–4, reconnect after idle
 
@@ -46,7 +46,10 @@ Fill in the date/firmware commit as you go. Use a key tester such as
 - [ ] … and over Bluetooth, and follow the active BT profile
 - [ ] Keypad key toggles the numpad layer
 - [ ] Program + Esc unlocks ZMK Studio; Studio shows the right layout
-- [ ] Program + F1–F4 select BT profiles, Program + F9 clears
+- [ ] Program + F1–F4 select BT profiles, Program + F9 clears the current one
+- [ ] Program + F10 clears all profiles (every host must re-pair)
+- [ ] Plugged into a computer, typing goes over USB; unplugged, it goes to
+      the active BT profile
 - [ ] Program + `-` enters the bootloader (NICENANO drive appears)
 - [ ] Battery % shows in the macOS Bluetooth menu and rises while charging
 

@@ -3,20 +3,21 @@
 include:
   # Main firmware: Nice!Nano v2 on the Pillz Mod Pro, with ZMK Studio.
   # One build per physical board, identical except for the Bluetooth name
-  # (max 16 chars) so each board is identifiable when pairing.
-  # LF also carries KeyPeek's Raw HID adapter (live layer overlay test).
+  # (max 16 chars) so each board is identifiable when pairing. All three carry
+  # KeyPeek's Raw HID adapter (live layer overlay). check_builds.py keeps them
+  # identical.
   - board: nice_nano//zmk
     shield: pillzmod_pro raw_hid_adapter
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_KEYBOARD_NAME="KA2-ZMK__LF" -DCONFIG_ZMK_KEYPEEK_LAYER_NOTIFIER=y
+    cmake-args: -DCONFIG_ZMK_KEYBOARD_NAME="KA2-ZMK__LF"
     artifact-name: pillzmod_pro-nice_nano-studio-lf
   - board: nice_nano//zmk
-    shield: pillzmod_pro
+    shield: pillzmod_pro raw_hid_adapter
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_KEYBOARD_NAME="KA2-ZMK__SEA"
     artifact-name: pillzmod_pro-nice_nano-studio-sea
   - board: nice_nano//zmk
-    shield: pillzmod_pro
+    shield: pillzmod_pro raw_hid_adapter
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_KEYBOARD_NAME="KA2-ZMK__REG"
     artifact-name: pillzmod_pro-nice_nano-studio-reg

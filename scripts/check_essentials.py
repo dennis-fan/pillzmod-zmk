@@ -3,16 +3,18 @@
 keyboard itself: no ZMK Studio, no reset button (it's inside the case).
 
 Required, each on a key reachable from the base layer by holding, toggling
-or switching layers:
+or switching layers, or on a combo active on the base layer:
   - &bootloader            (flash new firmware)
   - &bt BT_SEL 0 .. 3      (Bluetooth profiles 1-4)
   - &bt BT_CLR             (clear the current profile's pairing)
+  - &bt BT_CLR_ALL         (clear every profile's pairing)
 
 "Reachable" follows the layer graph: a layer counts once some binding on an
 already-reachable layer activates it (&mo/&lt/&tog/&to/&sl, or a custom
 behaviour such as a hold-tap or tap-dance whose definition names the
 layer). For a layer reached only by holding a key, the required binding must
-not sit on that same key. Combos don't count.
+not sit on that same key. A combo counts if it has no `layers` property or
+lists the base layer (layer 0).
 
 Usage: check_essentials.py [KEYMAP]   (default config/pillzmod_pro.keymap)
 """
@@ -30,6 +32,7 @@ REQUIRED = {
     "Bluetooth profile 3": "&bt BT_SEL 2",
     "Bluetooth profile 4": "&bt BT_SEL 3",
     "Bluetooth clear": "&bt BT_CLR",
+    "Bluetooth clear all": "&bt BT_CLR_ALL",
 }
 LAYER_BUILTINS = {"mo": 0, "lt": 0, "tog": 0, "to": 0, "sl": 0}  # behaviour -> index of its layer argument
 MOMENTARY = {"mo", "lt"}
@@ -81,6 +84,18 @@ def main():
                     if first:
                         todo.append(target)
 
+    # Combos active on the base layer: name -> (binding, key positions).
+    combos = {}
+    for name, body in re.findall(r"(\w+)\s*\{([^{}]*key-positions[^{}]*)\}", text):
+        if "bindings" not in body:
+            continue
+        lm = re.search(r"layers\s*=\s*<([^>]*)>", body)
+        if lm and 0 not in [ldefs.get(t, int(t) if t.isdigit() else -1) for t in lm.group(1).split()]:
+            continue
+        bnd = " ".join(re.search(r"bindings\s*=\s*<([^>]*)>", body).group(1).split())
+        keys = re.search(r"key-positions\s*=\s*<([^>]*)>", body).group(1).split()
+        combos[name] = (bnd, keys)
+
     errors, found = [], {}
     for label, want in REQUIRED.items():
         hits = []
@@ -92,7 +107,10 @@ def main():
                 # On a held layer, the binding can't be on the only key(s) holding it.
                 if li == 0 or any(not held or key != p for _, key, held in routes):
                     hits.append((li, p))
-        if hits:
+        combo_hits = [f"combo {n} ({' + '.join(k)})" for n, (b, k) in combos.items() if b == want]
+        if not hits and combo_hits:
+            found[label] = combo_hits[0]
+        elif hits:
             li, p = hits[0]
             route = "base layer" if li == 0 else "via " + ", ".join(
                 f"{names[f]} {pos.get(k, k)}{' (hold)' if h else ''}" for f, k, h in via[li])

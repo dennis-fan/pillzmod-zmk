@@ -60,11 +60,16 @@ re-pair the keyboard on your computer.
 | Keypad | Toggle numpad layer |
 | Program + T / Program + H | Typing layer (no home-row mods) / back to the HRM layer |
 | Program + Esc | Unlock ZMK Studio |
-| Program + F1–F4 | Bluetooth profile 1–4 |
-| Program + F9 | Clear all Bluetooth pairings |
+| Program + 1–4 | Bluetooth profile 1–4 |
+| Program + 6 | Clear the current Bluetooth profile's pairing |
+| Program + 7 | Clear all Bluetooth pairings |
 | Program + F12 (hold 1 s) | Soft-off. **Press reset to turn back on** |
 | Program + `-` | Bootloader (for flashing) |
 | Pedals 1–3 | `A` `B` `C` (placeholders, same as stock) |
+
+While the keyboard is plugged into a computer by USB, it always types over
+USB, whichever Bluetooth profile is selected. Unplug it (or power it from a
+charger) to type over Bluetooth.
 
 Home-row mods use TailorKey's per-finger timing: hold past 190 / 210 / 240 /
 280 ms (index / middle / ring / pinky), then press a key on the **other**
@@ -169,6 +174,24 @@ CLAUDE.md                how the repo works, for AI agents (and humans)
   sits on pad 25 (`/BUZ`, Elite-C pin B7). The Nice!Nano has no pin there:
   its three extra pins (P1.01, P1.02, P1.07) drive the Caps/Num/Scroll LEDs.
   The keypad LED (pad 29) has the same problem.
+- **Program can't be combined with F1, F4, F7, F10 or PrtSc (key masking).**
+  Those five keys share matrix row 13 with Program, and the KA2's function-row
+  switches evidently have no diodes (the masking says so; not checked by eye). The Pro PCB drives the columns straight from the
+  74HC595 (no diodes between U2 and `COL_0`–`COL_6` in dcpedit's
+  `pcb-pro/pcb-pro.kicad_sch`), and a 595 output is always driven high or low,
+  never floating. So while Program is held, its column is driven low whenever
+  another column is scanned. That pulls row 13 low and hides every other
+  row-13 key. A USB debug log (2026-12-09) confirmed it: with Program held, F7
+  and F10 never reached the firmware, while F8 (row 14) and F9 (row 12) did.
+  The stock Kinesis controller leaves unscanned columns floating, which is why
+  its own Program + F1/F4/F10 shortcuts work. The firmware can't fix this
+  (the 595's output-enable switches all 8 outputs at once). This came with
+  dcpedit's stock keymap, which also puts profiles on Program + F1–F4. Fixed
+  in the keymap by moving Bluetooth to Program + the number row (Keys,
+  above). Hardware options are in `docs/TODO.md`.
+- **KeyPeek works on all three boards.** They all carry KeyPeek's Raw HID
+  adapter. After flashing a build that adds or changes it, re-pair once (see
+  Troubleshooting).
 - **Foot pedals need no extra pins.** The J9 header feeds the matrix through
   D6-D8 on rows 0-2, so all three work on a Nice!Nano. Use normally-open
   pedals: a normally-closed one reads as a key held down forever, which also
@@ -210,6 +233,15 @@ immediately but uses more battery.
 **Ruled out while debugging:** a slower connection interval (15-30 ms,
 which meets Apple's accessory guidelines), turning off ZMK battery reporting,
 radio interference, and the ZMK board's own switches.
+
+### KeyPeek: "Transport error: Please re-pair the keyboard to refresh the HID descriptor"
+
+macOS reads a Bluetooth keyboard's HID descriptor once, when pairing, and
+keeps it. A flash that changes the descriptor (like adding KeyPeek's Raw HID)
+keeps the pairing, so the Mac still has the old descriptor. Fix: on the Mac,
+**Forget This Device**. On the keyboard, select that Mac's profile and press
+Program + 6, then pair again. Over USB, KeyPeek works right away, because USB
+reads the descriptor on every connect.
 
 ### A board shows its old name in Bluetooth settings
 

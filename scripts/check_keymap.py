@@ -35,6 +35,13 @@ INTENTIONAL: dict[tuple[str, int], str] = {
     (BASE, P["POS_PROG"]): "&mo 8",
     # Soft-off on Program + F12 (hold 1 s, wake with the reset button)
     ("system_layer", P["POS_F12"]): "&soft_off",
+    # Bluetooth moved from Program + F1-F4 / F9 to Program + 1-4 / 6, plus
+    # clear-all on Program + 7: F1, F4 and F10 share matrix row 13 with
+    # Program and are masked while it's held, so Program + them can't work.
+    **{("system_layer", P[k]): "&trans" for k in ("POS_F1", "POS_F2", "POS_F3", "POS_F4", "POS_F9")},
+    **{("system_layer", P[f"POS_N{i + 1}"]): f"&bt BT_SEL {i}" for i in range(4)},
+    ("system_layer", P["POS_N6"]): "&bt BT_CLR",
+    ("system_layer", P["POS_N7"]): "&bt BT_CLR_ALL",
     # Program + T: Typing layer (home-row mods off). Program + H: back to the
     # HRM base layer. Replaces the Glove80 Magic layer's layer switches.
     ("system_layer", P["POS_T"]): "&to 1",
