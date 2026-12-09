@@ -6,7 +6,7 @@ Most of the keymap started as a port of a Glove80 layout by
 scripts/port_glove80.py. What stays Kinesis is checked here,
 key by key, so an accidental edit fails CI while deliberate changes are
 listed in one place (INTENTIONAL):
-  - the layer list: the ported Glove80 layers, then Keypad, then System
+  - the layer list: the ported Glove80 layers, then Keypad, System and Nav
   - on the base layer, the keys the Glove80 has no equivalent for: the
     function row (Esc, F1-F12, PrtSc, ScrLk, Pause, Keypad, Program) and the
     three pedals
@@ -25,7 +25,8 @@ names = {v: k for k, v in P.items()}
 
 ported = [n for n in keymap_layers(SRC) if n not in SKIP_LAYERS]
 BASE = ported[0]
-HAND = ["device_layer", "system_layer"]
+HAND = ["device_layer", "system_layer"]  # stock Kinesis layers, checked key by key
+NEW = ["nav_layer"]  # KA2-only additions with no stock version (only counted)
 
 # (layer, position) -> binding now expected there. Original binding is implied.
 # Layer numbers are resolved, so "&tog 7" is "&tog LAYER_Keypad".
@@ -56,8 +57,8 @@ nums = {k: v for k, v in c_defines(ROOT / "config/pillzmod_pro.keymap").items() 
 new = {layer: [" ".join(nums.get(t, t) for t in b.split()) for b in binds] for layer, binds in new.items()}
 
 errors = []
-if list(new) != ported + HAND:
-    errors.append(f"layer list: expected {ported + HAND}, found {list(new)}")
+if list(new) != ported + HAND + NEW:
+    errors.append(f"layer list: expected {ported + HAND + NEW}, found {list(new)}")
 
 for layer, binds in new.items():  # hand edits: a missing binding would shift every key after it
     if len(binds) != 89:

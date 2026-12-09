@@ -1,0 +1,14 @@
+/* Right big outer thumb (K85): tap = Enter, hold = Nav layer.
+ * hold it, tap M (Cmd+1), O (Cmd+9) and the Up position (Ctrl+Left),
+ * release; then tap it -> Enter. */
+#include "../../config/pillzmod_pro.keymap"
+#include "../common.h"
+
+KINESIS_MOCK_KSCAN(
+    PRESS(POS_RT_BIG_OUT, 250)
+    TAP(POS_M, 50)
+    TAP(POS_O, 50)
+    TAP(POS_UP, 50)
+    RELEASE(POS_RT_BIG_OUT, 300)
+    TAP(POS_RT_BIG_OUT, 300)
+)

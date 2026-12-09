@@ -54,7 +54,9 @@ re-pair the keyboard on your computer.
 | Hold `A` `S` `D` `F` | Ctrl / Alt / Cmd / Shift (left) |
 | Hold `J` `K` `L` `;` | Shift / Cmd / Alt / Ctrl (right) |
 | Left big thumbs | **Space** (hold: Cursor) · **Backspace** (hold: Symbol) |
-| Right big thumbs | **Delete** (hold: Mouse) · **Enter** (hold: Symbol) |
+| Right big thumbs | **Delete** (hold: Mouse) · **Enter** (hold: Nav) |
+| Hold Enter + `U` `I` `O` / `J` `K` `L` / `M` `,` `.` | Cmd+7–9 / Cmd+4–6 / Cmd+1–3 (switch tabs) |
+| Hold Enter + Up / Down position | Ctrl+← / Ctrl+→ (previous / next desktop) |
 | Caps Lock key | Esc (hold: Ctrl) |
 | Function row | Esc, F1–F12, PrtSc, ScrLk, Pause (stock) |
 | Keypad | Toggle numpad layer |
