@@ -61,10 +61,15 @@ re-pair the keyboard on your computer.
 | Program + T / Program + H | Typing layer (no home-row mods) / back to the HRM layer |
 | Program + Esc | Unlock ZMK Studio |
 | Program + F1–F4 | Bluetooth profile 1–4 |
-| Program + F9 | Clear all Bluetooth pairings |
+| Program + F9 | Clear the current Bluetooth profile's pairing |
+| Program + F10 | Clear all Bluetooth pairings |
 | Program + F12 (hold 1 s) | Soft-off. **Press reset to turn back on** |
 | Program + `-` | Bootloader (for flashing) |
 | Pedals 1–3 | `A` `B` `C` (placeholders, same as stock) |
+
+While the keyboard is plugged into a computer by USB, it always types over
+USB, whichever Bluetooth profile is selected. Unplug it (or power it from a
+charger) to type over Bluetooth.
 
 Home-row mods use TailorKey's per-finger timing: hold past 190 / 210 / 240 /
 280 ms (index / middle / ring / pinky), then press a key on the **other**

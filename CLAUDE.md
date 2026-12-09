@@ -41,6 +41,19 @@ Everything runs in the `zmkfirmware/zmk-build-arm:4.1` container through
 | `just layers` | Redraw `docs/layers.html` from the keymap |
 | `just flash lf\|sea\|reg` | Wait for the `NICENANO` drive and copy that board's firmware |
 
+### Known failures and their fixes
+
+These have all happened. Apply the fix directly; don't investigate first.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `failed to connect to the docker API at unix:///…/.colima/default/docker.sock` | Colima isn't running (e.g. after a reboot) | `colima start`, then rerun |
+| `just build`: `CMake Error at /workspace/zephyr/cmake/modules/shields.cmake:134` (shield e.g. `raw_hid_adapter` not found), and `just test` reports `0/N test cases passed` | `config/west.yml` changed (usually after a `git pull`) but the local workspace still has the old modules | `just update`, then rerun build and test |
+| `just check`: `draw_layers: docs/layers.html is out of date` | The keymap changed but the layer page wasn't redrawn | `just layers`, and commit `docs/layers.html` along with the keymap |
+
+After any `git pull`, run `just update` before building if `config/west.yml`
+is in the diff (`git diff --stat HEAD@{1} -- config/west.yml`).
+
 ## How the keymap is built
 
 > **Trial on branch `ka2-keymap`:** `config/pillzmod_pro.keymap` is the
@@ -135,7 +148,7 @@ To eyeball it without a browser tool:
   including custom hold-taps and tap-dances), and a binding on the same key
   you hold to reach its layer doesn't count. Combos and Studio don't count.
   Today they're all on the System layer (hold Program): Program + `-`
-  bootloader, F1–F4 profiles, F9 clear. Never remove or bury these: the
+  bootloader, F1–F4 profiles, F9 clear (F10 clears all). Never remove or bury these: the
   reset button is hard to reach, so a keymap without them can only be
   recovered by opening the case.
 - `check_devicetree.py`: generated devicetree of the last build (run after

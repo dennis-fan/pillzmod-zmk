@@ -35,6 +35,9 @@ INTENTIONAL: dict[tuple[str, int], str] = {
     (BASE, P["POS_PROG"]): "&mo 8",
     # Soft-off on Program + F12 (hold 1 s, wake with the reset button)
     ("system_layer", P["POS_F12"]): "&soft_off",
+    # Program + F10: clear all Bluetooth pairings (stock F9 BT_CLR clears
+    # only the current profile)
+    ("system_layer", P["POS_F10"]): "&bt BT_CLR_ALL",
     # Program + T: Typing layer (home-row mods off). Program + H: back to the
     # HRM base layer. Replaces the Glove80 Magic layer's layer switches.
     ("system_layer", P["POS_T"]): "&to 1",
