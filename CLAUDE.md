@@ -151,6 +151,9 @@ To eyeball it without a browser tool:
   bootloader, F1–F4 profiles, F9 clear (F10 clears all). Never remove or bury these: the
   reset button is hard to reach, so a keymap without them can only be
   recovered by opening the case.
+- `check_builds.py`: the LF/SEA/REG builds in `build.yaml` are identical
+  except the keyboard name (all carry KeyPeek's Raw HID), so features never
+  drift between boards.
 - `check_devicetree.py`: generated devicetree of the last build (run after
   `just build`); keyboard name ≤ 16 chars.
 - `tests/<case>/`: `native_sim.keymap` includes the real keymap and presses

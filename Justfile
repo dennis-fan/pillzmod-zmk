@@ -41,6 +41,7 @@ check:
     python3 scripts/check_shield.py
     python3 scripts/check_keymap.py
     python3 scripts/check_essentials.py
+    python3 scripts/check_builds.py
     python3 scripts/check_devicetree.py
 
 # Port a Glove80 Layout Editor export into the keymap (no export: regenerate from reference/glove80/).
