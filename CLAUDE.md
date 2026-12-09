@@ -163,6 +163,17 @@ To eyeball it without a browser tool:
   a ZMK board is connected comes from Karabiner's caps-lock LED writes to the
   board. The fix is *Manipulate caps lock LED* off for `0x1D50:0x615E` (README →
   Troubleshooting).
+- **Saved settings beat flashed firmware.** Anything saved on the board
+  survives a flash and is loaded at boot on top of it:
+  - **Bluetooth name:** ZMK's default dynamic name loads a saved name over the
+    compiled one, so LF once kept advertising `KA2-ZMK__REG`. Fixed with
+    `CONFIG_BT_DEVICE_NAME_DYNAMIC=n` (2026-12-07). KeyPeek over Bluetooth
+    worked after that (it used to freeze the board).
+  - **Studio keymap edits:** pressing Save in Studio stores changed keys that
+    hide the flashed versions. Studio forces this storage on and the owner
+    keeps Studio, so try edits in Studio without saving and put the keepers
+    in the repo. If a flashed change doesn't show up, use *Restore Stock
+    Settings*.
 - `scripts/flash.sh` copies with `cp -X` and treats the drive ejecting as
   success.
 
